@@ -187,6 +187,9 @@ class TradingService:
         return st
 
     def _sector(self, symbol: str) -> str:
+        if self.demo:
+            from ..demo import DEMO_SYMBOLS
+            return DEMO_SYMBOLS.get(symbol, "Unknown")
         try:
             from ..data.universe import build_sp500_pit
             return build_sp500_pit().sector(symbol)

@@ -92,7 +92,7 @@ function ReportCard({ name }) {
         <p className="text-sm">{c.description}</p>
         <p className={`mt-2 rounded-lg p-3 text-sm ${c.status === 'ACCEPTED' ? 'bg-emerald-50 dark:bg-emerald-950' : 'bg-red-50 dark:bg-red-950'}`}>{c.verdict}</p>
         {msg && <p className="mt-2 text-sm">{msg}</p>}
-        <div className="mt-2 text-xs text-slate-500">Parameters chosen on the train window only: <code>{JSON.stringify(c.params)}</code> · run {c.run_id}</div>
+        <div className="mt-2 break-all text-xs text-slate-500">Parameters chosen on the train window only: <code>{JSON.stringify(c.params).replace(/,/g, ', ')}</code> · run {c.run_id}</div>
       </Section>
 
       <Section title="Acceptance gates">
@@ -103,8 +103,8 @@ function ReportCard({ name }) {
               <tr key={g.name}>
                 <td className="font-medium">{g.name.replace(/_/g, ' ')}<div className="text-xs text-slate-500">{g.stage}</div></td>
                 <td><Badge tone={g.passed ? 'green' : 'red'}>{g.passed ? 'PASS' : 'FAIL'}</Badge></td>
-                <td className="num text-xs">{typeof g.value === 'object' ? JSON.stringify(g.value) : String(g.value)}</td>
-                <td className="num text-xs">{typeof g.threshold === 'object' ? JSON.stringify(g.threshold) : String(g.threshold)}</td>
+                <td className="num break-all text-xs">{typeof g.value === 'object' ? JSON.stringify(g.value) : String(g.value)}</td>
+                <td className="num break-all text-xs">{typeof g.threshold === 'object' ? JSON.stringify(g.threshold) : String(g.threshold)}</td>
                 <td className="hidden text-xs text-slate-600 md:table-cell dark:text-slate-400">{g.explanation}</td>
               </tr>))}
             </tbody>
@@ -115,7 +115,7 @@ function ReportCard({ name }) {
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <Stat label={<>Validation <Term k="expectancy">expectancy</Term></>} value={fmt.r(vt.expectancy_r, 3)} tone={vt.expectancy_r > 0 ? 'pos' : 'neg'}
           sub={<>95% CI [{fmt.num(v.bootstrap_expectancy.lo, 3)}, {fmt.num(v.bootstrap_expectancy.hi, 3)}] · {vt.n_trades} trades</>} />
-        <Stat label="Win rate" value={fmt.pct(vt.win_rate)} sub={<>avg cost {fmt.r(vt.avg_cost_r, 3)} per trade</>} />
+        <Stat label="Win rate" value={fmt.pct(vt.win_rate)} sub={<>avg cost {fmt.num(vt.avg_cost_r, 3)}R per trade</>} />
         <Stat label={<Term k="Sharpe ratio">Sharpe (portfolio)</Term>} value={fmt.num(pf.sharpe)} sub={<>SPY same period: {fmt.num(spy.sharpe)}</>} />
         <Stat label={<Term k="drawdown">Max drawdown</Term>} value={fmt.pct(pf.max_drawdown)} sub={<>CAGR {fmt.pct(pf.cagr)} vs SPY {fmt.pct(spy.cagr)}</>} />
       </div>

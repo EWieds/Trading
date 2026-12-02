@@ -40,7 +40,7 @@ export default function Dashboard({ status }) {
                 <defs><linearGradient id="eqg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#0f766e" stopOpacity={0.35} /><stop offset="1" stopColor="#0f766e" stopOpacity={0} /></linearGradient></defs>
                 <CartesianGrid strokeDasharray="3 3" strokeOpacity={0.2} />
                 <XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={40} />
-                <YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} tickFormatter={(v) => `$${(v / 1000).toFixed(0)}k`} width={48} />
+                <YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} tickFormatter={(v) => `$${(v / 1000).toFixed(1)}k`} width={56} />
                 <Tooltip formatter={(v) => fmt.money(v)} />
                 <Area dataKey="equity" stroke="#0f766e" strokeWidth={2} fill="url(#eqg)" />
               </AreaChart>
