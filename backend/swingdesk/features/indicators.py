@@ -116,7 +116,7 @@ def market_features(spy: pd.DataFrame, vix: pd.DataFrame | None = None) -> pd.Da
     out["mkt_ret20"] = pct_return(c, 20)
     out["mkt_ret63"] = pct_return(c, 63)
     out["mkt_vol20"] = realized_vol(c, 20)
-    out["mkt_ret63_raw"] = out["mkt_ret63"]
+    out["mkt_rsi2"] = rsi(c, 2)
     if vix is not None and len(vix):
         out["vix"] = vix["close"].reindex(out.index).ffill()
     else:

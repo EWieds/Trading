@@ -43,12 +43,17 @@ def test_market_features_causal(bars):
 @pytest.mark.parametrize("name", sorted(REGISTRY))
 def test_strategy_signals_causal(bars, name):
     strat = REGISTRY[name]()
-    rank = pd.Series(np.linspace(0, 1, len(bars)), index=bars.index)  # fake cross-sectional rank
-    ctx = {"rs_rank": rank}
-    full = strat.signals(bars, base_features(bars), ctx)
+    rank = pd.Series(np.abs(np.sin(np.arange(len(bars)) / 7.0)), index=bars.index)  # fake cross-sectional rank
+    mkt = market_features(bars)
+
+    def ctx(n=None):
+        sl = slice(None, n)
+        return {"rs_rank": rank.iloc[sl], "rev_rank": rank.iloc[sl], "ml_rank": rank.iloc[sl], "market": mkt.iloc[sl]}
+
+    full = strat.signals(bars, base_features(bars), ctx())
     for cut in (700, 1100, 1500):
         part_df = bars.iloc[:cut]
-        part = strat.signals(part_df, base_features(part_df), {"rs_rank": rank.iloc[:cut]})
+        part = strat.signals(part_df, base_features(part_df), ctx(cut))
         expected = full[full.index < bars.index[cut]]
         pd.testing.assert_frame_equal(expected, part, check_exact=False, rtol=1e-9, check_freq=False)
 
@@ -109,3 +114,18 @@ def test_engine_costs_reduce_r():
     assert r["r_gross"] == pytest.approx(2.0)
     assert r["r_net"] < r["r_gross"]
     assert r["cost_r"] > 0
+
+
+def test_ml_ranker_walk_forward_has_no_lookahead(synth):
+    """Scores for years before a cutoff must be identical whether or not later data exists."""
+    from swingdesk.features.ml_ranker import compute_ml_scores
+
+    ds = synth(10, start="2004-01-01", end="2014-12-31").prepare()
+    full = compute_ml_scores(ds, embargo_days=25, first_year=2009, use_cache=False, min_train_rows=300)
+    part = compute_ml_scores(ds.view("2012-01-01"), embargo_days=25, first_year=2009, use_cache=False,
+                             min_train_rows=300)
+    assert len(part) > 100
+    a = full[full.index < pd.Timestamp("2012-01-01")].dropna(how="all")
+    b = part.dropna(how="all")
+    pd.testing.assert_frame_equal(a, b.reindex(index=a.index, columns=a.columns), check_freq=False,
+                                  check_names=False, rtol=1e-6)

@@ -42,7 +42,10 @@ class Dataset:
     min_history: int = 260
     cutoff: pd.Timestamp | None = None
     rs_rank: pd.DataFrame | None = field(default=None, repr=False)
+    rev_rank: pd.DataFrame | None = field(default=None, repr=False)
+    ml_rank: pd.DataFrame | None = field(default=None, repr=False)
     market: pd.DataFrame | None = field(default=None, repr=False)
+    embargo_days: int = 25
 
     @property
     def calendar(self) -> pd.DatetimeIndex:
@@ -60,23 +63,37 @@ class Dataset:
         bars = {s: df for s, df in bars.items() if len(df)}
         d = Dataset(bars, self.universe, self.spy[self.spy.index < cut],
                     None if self.vix is None else self.vix[self.vix.index < cut],
-                    self.min_price, self.min_dollar_volume, self.min_history, cut)
+                    self.min_price, self.min_dollar_volume, self.min_history, cut, embargo_days=self.embargo_days)
         d.prepare()
         return d
 
     def prepare(self) -> "Dataset":
-        """Cross-sectional 6-month return percentile among eligible PIT members (causal)."""
+        """Cross-sectional percentiles among PIT members (causal: same-date values only):
+        6-month return (momentum) and 5-day return (short-term reversal)."""
         cal = self.calendar
-        rets = {}
+        r126, r5 = {}, {}
         for s, df in self.bars.items():
             c = df["close"]
-            r = (c / c.shift(126) - 1).reindex(cal)
             m = self.universe.membership_mask(s, cal)
-            rets[s] = r.where(m)
-        panel = pd.DataFrame(rets, index=cal)
-        self.rs_rank = panel.rank(axis=1, pct=True)
+            r126[s] = (c / c.shift(126) - 1).reindex(cal).where(m)
+            r5[s] = (c / c.shift(5) - 1).reindex(cal).where(m)
+        self.rs_rank = pd.DataFrame(r126, index=cal).rank(axis=1, pct=True)
+        self.rev_rank = pd.DataFrame(r5, index=cal).rank(axis=1, pct=True)
         self.market = market_features(self.spy, self.vix)
         return self
+
+    def ensure_ml(self) -> None:
+        """Walk-forward ML scores -> per-date percentile rank among scored names (positive scores only kept)."""
+        if self.ml_rank is not None:
+            return
+        from ..features.ml_ranker import compute_ml_scores
+
+        sc = compute_ml_scores(self, self.embargo_days)
+        if sc.empty:
+            self.ml_rank = pd.DataFrame(index=self.calendar)
+            return
+        rk = sc.rank(axis=1, pct=True)
+        self.ml_rank = rk.where(sc > 0).reindex(self.calendar)
 
     def eligible(self, sym: str, df: pd.DataFrame, f: pd.DataFrame) -> pd.Series:
         mem = self.universe.membership_mask(sym, df.index)
@@ -107,7 +124,7 @@ def _load_full(settings: Settings, refresh: bool = False, symbols: list[str] | N
     # align every symbol to the benchmark calendar (drop off-calendar prints)
     bars = {s: df[df.index.isin(spy.index)] for s, df in bars.items()}
     return Dataset(bars, univ, spy, vix, settings.universe.min_price, settings.universe.min_dollar_volume,
-                   settings.data.min_history_bars)
+                   settings.data.min_history_bars, embargo_days=settings.splits.embargo_days)
 
 
 # --------------------------------------------------------------------------- parallel evaluation
@@ -141,7 +158,10 @@ def _symbol_job(args: tuple[str, list[StrategySpec], bool]) -> list[tuple[str, p
     elig = ds.eligible(sym, df, f)
     if not elig.any():
         return []
-    ctx = {"rs_rank": ds.rs_rank[sym] if ds.rs_rank is not None and sym in ds.rs_rank else None}
+    def col(panel):
+        return panel[sym] if panel is not None and sym in panel else None
+
+    ctx = {"rs_rank": col(ds.rs_rank), "rev_rank": col(ds.rev_rank), "ml_rank": col(ds.ml_rank), "market": ds.market}
     out = []
     for spec in specs:
         if spec.name == "random":
@@ -162,6 +182,10 @@ def run_specs(ds: Dataset, specs: list[StrategySpec], costs: CostModel, with_fea
               processes: int | None = None) -> dict[str, dict]:
     """Evaluate many strategy specs over all symbols. Returns {spec.key: {trades, skipped_gap, pending}}."""
     global _DS, _COSTS
+    from ..strategies import REGISTRY
+
+    if any(sp.name in REGISTRY and REGISTRY[sp.name].needs_ml for sp in specs):
+        ds.ensure_ml()
     _DS, _COSTS = ds, costs
     jobs = [(s, specs, with_features) for s in ds.symbols]
     procs = processes or max(1, (os.cpu_count() or 2))

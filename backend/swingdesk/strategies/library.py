@@ -190,5 +190,99 @@ class GapFill(Strategy):
         return frame(df, sig, stop, target, p["max_hold"], why)
 
 
+@register
+class ShortTermReversal(Strategy):
+    name = "short_term_reversal"
+    title = "Short-term reversal (weekly losers)"
+    family = "mean_reversion"
+    description = ("Buy the S&P 500's worst 5-day performers (bottom slice of the cross-section), a documented "
+                   "liquidity-provision effect (Jegadeesh 1990; Lehmann 1990). Quick exit.")
+    param_grid = {"max_rank": [0.02, 0.05], "stop_atr": [2.0, 3.0], "target_r": [1.0, 1.5]}
+    default_params = {"max_rank": 0.05, "stop_atr": 2.5, "target_r": 1.0, "max_hold": 5}
+    needs_cross_section = True
+
+    def setups(self, df, f, ctx):
+        p = self.params
+        c = df["close"]
+        rank = ctx.get("rev_rank")
+        rank = (rank if rank is not None else pd.Series(np.nan, index=df.index)).reindex(df.index)
+        sig = (rank <= p["max_rank"]) & (rank.shift(1) > p["max_rank"])
+        stop, target = atr_stop_target(c, f["atr14"], p["stop_atr"], p["target_r"])
+        why = ("5-day return " + (f["ret5"] * 100).round(1).astype(str) + "% ranks in the bottom "
+               + str(int(p["max_rank"] * 100)) + "% of the S&P 500")
+        return frame(df, sig, stop, target, p["max_hold"], why)
+
+
+@register
+class MarketOversold(Strategy):
+    name = "market_oversold"
+    title = "Market-wide oversold bounce"
+    family = "mean_reversion"
+    description = ("When the whole market is short-term oversold (SPY 2-day RSI low) but still above its 200-day "
+                   "average, buy individual stocks that are oversold too. Panic dips in bull markets tend to recover.")
+    param_grid = {"rsi2_max": [5, 15], "stop_atr": [2.0, 3.0], "target_r": [1.0, 1.5]}
+    default_params = {"rsi2_max": 10, "stop_atr": 2.5, "target_r": 1.0, "max_hold": 7, "mkt_rsi2_max": 15}
+
+    def setups(self, df, f, ctx):
+        p = self.params
+        c = df["close"]
+        m = ctx.get("market")
+        if m is None:
+            return frame(df, pd.Series(False, index=df.index), c * np.nan, c * np.nan, p["max_hold"], "")
+        m = m.reindex(df.index)
+        sig = ((f["rsi2"] < p["rsi2_max"]) & (m["mkt_rsi2"] < p["mkt_rsi2_max"]) & (m["mkt_above_200"] > 0.5)
+               & (c > f["sma200"]))
+        stop, target = atr_stop_target(c, f["atr14"], p["stop_atr"], p["target_r"])
+        why = ("Stock RSI(2)=" + f["rsi2"].round(1).astype(str) + " while SPY RSI(2)=" + m["mkt_rsi2"].round(1).astype(str)
+               + " in a market uptrend")
+        return frame(df, sig, stop, target, p["max_hold"], why)
+
+
+@register
+class NR7Breakout(Strategy):
+    name = "nr7_breakout"
+    title = "Volatility contraction (NR7)"
+    family = "pattern"
+    description = ("Today's high-low range is the narrowest of the last 7 days (volatility contraction, Crabel) in "
+                   "an uptrend, closing in the upper half of the bar: buy next open for the expansion move.")
+    param_grid = {"stop_atr": [1.5, 2.5], "target_r": [2.0, 3.0]}
+    default_params = {"stop_atr": 1.5, "target_r": 2.0, "max_hold": 10}
+
+    def setups(self, df, f, ctx):
+        p = self.params
+        c = df["close"]
+        rng = df["high"] - df["low"]
+        nr7 = rng <= rng.rolling(7, min_periods=7).min()
+        sig = nr7 & (f["close_loc"] >= 0.5) & (c > f["sma50"]) & (f["sma50"] > f["sma200"])
+        stop, target = atr_stop_target(c, f["atr14"], p["stop_atr"], p["target_r"])
+        why = "Narrowest daily range in 7 days (" + (f["range_pct"] * 100).round(2).astype(str) + "%) inside an uptrend"
+        return frame(df, sig, stop, target, p["max_hold"], why)
+
+
+@register
+class MLRanker(Strategy):
+    name = "ml_ranker"
+    title = "Machine-learning cross-sectional ranker"
+    family = "ml"
+    description = ("A LightGBM model, retrained every year on past data only, ranks every S&P 500 stock on predicted "
+                   "10-day risk-adjusted return. Buy names entering the top slice with a positive forecast.")
+    param_grid = {"top_frac": [0.02, 0.05], "stop_atr": [2.0, 3.0]}
+    default_params = {"top_frac": 0.02, "stop_atr": 2.0, "target_r": 2.0, "max_hold": 10}
+    needs_cross_section = True
+    needs_ml = True
+
+    def setups(self, df, f, ctx):
+        p = self.params
+        c = df["close"]
+        rank = ctx.get("ml_rank")
+        rank = (rank if rank is not None else pd.Series(np.nan, index=df.index)).reindex(df.index)
+        thr = 1 - p["top_frac"]
+        sig = (rank >= thr) & ~(rank.shift(1) >= thr)
+        stop, target = atr_stop_target(c, f["atr14"], p["stop_atr"], p["target_r"])
+        why = "Model score in the top " + str(round(p["top_frac"] * 100, 1)) + "% of the S&P 500 (percentile " + \
+            (rank * 100).round(1).astype(str) + ")"
+        return frame(df, sig, stop, target, p["max_hold"], why)
+
+
 ALL_STRATEGIES = [TrendBreakout, PullbackUptrend, BollingerReversion, ZScoreReversion, MomentumRS,
-                  VolumeBreakout, GapAndGo, GapFill]
+                  VolumeBreakout, GapAndGo, GapFill, ShortTermReversal, MarketOversold, NR7Breakout, MLRanker]
