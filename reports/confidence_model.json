@@ -1,0 +1,384 @@
+{
+ "version": "v1",
+ "model": "lightgbm",
+ "calibration": "isotonic",
+ "n_training_trades": 239397,
+ "strategies": [
+  "bollinger_reversion",
+  "gap_and_go",
+  "gap_fill",
+  "market_oversold",
+  "ml_ranker",
+  "momentum_rs",
+  "nr7_breakout",
+  "pullback_uptrend",
+  "short_term_reversal",
+  "trend_breakout",
+  "volume_breakout",
+  "zscore_reversion"
+ ],
+ "walk_forward_oos": {
+  "n": 187139,
+  "brier_model": 0.08418074778462933,
+  "brier_baseline": 0.08681039941223913,
+  "brier_skill": 0.03029189642501573,
+  "log_loss_model": 0.2865491727954705,
+  "log_loss_baseline": 0.2929311141740971,
+  "auc": 0.7827890682146995,
+  "ece": 0.00855978600274794,
+  "calibration_bins": [
+   {
+    "bin": 0,
+    "predicted": 0.010936162661314816,
+    "observed": 0.007714285714285714,
+    "n": 56000
+   },
+   {
+    "bin": 1,
+    "predicted": 0.055331680917549524,
+    "observed": 0.07125201504567437,
+    "n": 18610
+   },
+   {
+    "bin": 2,
+    "predicted": 0.08234436194212617,
+    "observed": 0.09383907037930278,
+    "n": 18244
+   },
+   {
+    "bin": 3,
+    "predicted": 0.09546651795863936,
+    "observed": 0.08790523690773068,
+    "n": 19248
+   },
+   {
+    "bin": 4,
+    "predicted": 0.11140676466869388,
+    "observed": 0.1060688603181521,
+    "n": 18356
+   },
+   {
+    "bin": 5,
+    "predicted": 0.1472852711048675,
+    "observed": 0.14149443561208266,
+    "n": 18870
+   },
+   {
+    "bin": 6,
+    "predicted": 0.2133258433848594,
+    "observed": 0.21540274207369323,
+    "n": 18672
+   },
+   {
+    "bin": 7,
+    "predicted": 0.3898261548089855,
+    "observed": 0.3624536287162339,
+    "n": 19139
+   }
+  ],
+  "base_rate": 0.11081602445241238
+ },
+ "validation_era_oos": {
+  "n": 77296,
+  "brier_model": 0.08352046942940182,
+  "brier_baseline": 0.08632844295385955,
+  "brier_skill": 0.032526632340149186,
+  "log_loss_model": 0.2849037093369536,
+  "log_loss_baseline": 0.2908475063796357,
+  "auc": 0.79451765794996,
+  "ece": 0.011366709106673535,
+  "calibration_bins": [
+   {
+    "bin": 0,
+    "predicted": 0.011117541473859247,
+    "observed": 0.007149976166746111,
+    "n": 23077
+   },
+   {
+    "bin": 1,
+    "predicted": 0.057274816255769086,
+    "observed": 0.07584090037089142,
+    "n": 7819
+   },
+   {
+    "bin": 2,
+    "predicted": 0.08802084582770275,
+    "observed": 0.08945464663327768,
+    "n": 7188
+   },
+   {
+    "bin": 3,
+    "predicted": 0.10098042657813362,
+    "observed": 0.08323178162320254,
+    "n": 8206
+   },
+   {
+    "bin": 4,
+    "predicted": 0.1137318919516584,
+    "observed": 0.10284810126582279,
+    "n": 6952
+   },
+   {
+    "bin": 5,
+    "predicted": 0.1503628989412034,
+    "observed": 0.14793591392819552,
+    "n": 8551
+   },
+   {
+    "bin": 6,
+    "predicted": 0.22280266769352106,
+    "observed": 0.19665109034267914,
+    "n": 7704
+   },
+   {
+    "bin": 7,
+    "predicted": 0.4383937525997389,
+    "observed": 0.41428388254904475,
+    "n": 7799
+   }
+  ],
+  "base_rate": 0.11397743738356447
+ },
+ "selection": {
+  "all_trades": {
+   "n": 187139,
+   "expectancy_r": 0.03155329803847655
+  },
+  "approved_by_model": {
+   "n": 35,
+   "expectancy_r": -0.28881033435483516
+  },
+  "approved_by_base_rate": {
+   "n": 402,
+   "expectancy_r": -0.1381428421099444
+  }
+ },
+ "by_strategy": {
+  "bollinger_reversion": {
+   "n": 5195,
+   "brier_model": 0.20674214278213826,
+   "brier_baseline": 0.21015994228597218,
+   "brier_skill": 0.016262849459594886,
+   "log_loss_model": 0.6058190007814469,
+   "log_loss_baseline": 0.6113994108926446,
+   "auc": 0.600943400896672,
+   "ece": 0.0516844815948475,
+   "base_rate": 0.2989412897016362
+  },
+  "gap_and_go": {
+   "n": 679,
+   "brier_model": 0.1570646457365373,
+   "brier_baseline": 0.16637536316731596,
+   "brier_skill": 0.05596211634660897,
+   "log_loss_model": 0.48877266863396224,
+   "log_loss_baseline": 0.5160452421813306,
+   "auc": 0.6730269887481313,
+   "ece": 0.048088424457307224,
+   "base_rate": 0.20913107511045656
+  },
+  "gap_fill": {
+   "n": 7478,
+   "brier_model": 0.19464143250046992,
+   "brier_baseline": 0.2515950081044495,
+   "brier_skill": 0.22637005413213662,
+   "log_loss_model": 0.5765546892490329,
+   "log_loss_baseline": 0.696345801405346,
+   "auc": 0.7755015055827615,
+   "ece": 0.04356784465714907,
+   "base_rate": 0.4929125434608184
+  },
+  "market_oversold": {
+   "n": 9376,
+   "brier_model": 0.12205444658151458,
+   "brier_baseline": 0.12357965885816025,
+   "brier_skill": 0.01234193629225211,
+   "log_loss_model": 0.40684120553903225,
+   "log_loss_baseline": 0.4132324903924245,
+   "auc": 0.5950629988732029,
+   "ece": 0.023573188987526382,
+   "base_rate": 0.14419795221843004
+  },
+  "ml_ranker": {
+   "n": 24461,
+   "brier_model": 0.0788717780894101,
+   "brier_baseline": 0.07886460948814226,
+   "brier_skill": -9.08975688125313e-05,
+   "log_loss_model": 0.29384133282943176,
+   "log_loss_baseline": 0.2947461770587069,
+   "auc": 0.5568103232756927,
+   "ece": 0.02035323103420801,
+   "base_rate": 0.08609623482277912
+  },
+  "momentum_rs": {
+   "n": 10171,
+   "brier_model": 0.08268777698330239,
+   "brier_baseline": 0.08320796816731654,
+   "brier_skill": 0.006251699151794465,
+   "log_loss_model": 0.3044142781503126,
+   "log_loss_baseline": 0.3066869001476093,
+   "auc": 0.542993822527702,
+   "ece": 0.017515949668852948,
+   "base_rate": 0.09143643692852227
+  },
+  "nr7_breakout": {
+   "n": 29907,
+   "brier_model": 0.005522013614551017,
+   "brier_baseline": 0.005520266779608991,
+   "brier_skill": -0.0003164403119932935,
+   "log_loss_model": 0.03539863195533011,
+   "log_loss_baseline": 0.03441821999312905,
+   "auc": 0.5188614314019468,
+   "ece": 0.004517321893889168,
+   "base_rate": 0.005550540007356137
+  },
+  "pullback_uptrend": {
+   "n": 27009,
+   "brier_model": 0.08146890332414589,
+   "brier_baseline": 0.08164696278339093,
+   "brier_skill": 0.0021808460863073087,
+   "log_loss_model": 0.3008851125138885,
+   "log_loss_baseline": 0.30197073329076474,
+   "auc": 0.5635738851531394,
+   "ece": 0.02010404668087711,
+   "base_rate": 0.08963678773742086
+  },
+  "short_term_reversal": {
+   "n": 23077,
+   "brier_model": 0.009558831121831523,
+   "brier_baseline": 0.009826604842585072,
+   "brier_skill": 0.02724987165385051,
+   "log_loss_model": 0.05279040538541327,
+   "log_loss_baseline": 0.05573338888382343,
+   "auc": 0.6247395928895576,
+   "ece": 0.002625793231620947,
+   "base_rate": 0.009923300255665814
+  },
+  "trend_breakout": {
+   "n": 20157,
+   "brier_model": 0.18031649577197797,
+   "brier_baseline": 0.18013124965428295,
+   "brier_skill": -0.0010283952287599707,
+   "log_loss_model": 0.5470271012481813,
+   "log_loss_baseline": 0.5462596515923008,
+   "auc": 0.5301928806826248,
+   "ece": 0.03605620743266956,
+   "base_rate": 0.23495559855137174
+  },
+  "volume_breakout": {
+   "n": 3460,
+   "brier_model": 0.019542563856353622,
+   "brier_baseline": 0.019566325584877357,
+   "brier_skill": 0.0012144195608244646,
+   "log_loss_model": 0.09711832795308731,
+   "log_loss_baseline": 0.09847460098355598,
+   "auc": 0.5945640420721519,
+   "ece": 0.010501104200056717,
+   "base_rate": 0.019942196531791908
+  },
+  "zscore_reversion": {
+   "n": 26169,
+   "brier_model": 0.11136195779207939,
+   "brier_baseline": 0.11195172428104301,
+   "brier_skill": 0.005268042924315153,
+   "log_loss_model": 0.3809690073190245,
+   "log_loss_baseline": 0.38435821439600903,
+   "auc": 0.5802077340574353,
+   "ece": 0.028199968417163126,
+   "base_rate": 0.12793763613435744
+  }
+ },
+ "decision": {
+  "use_model": false,
+  "reason": "Model NOT used, falling back to per-strategy hit rates: trades approved using model probabilities were not better than the alternatives."
+ },
+ "base_rates": {
+  "bollinger_reversion": 0.2927055908316556,
+  "gap_and_go": 0.19626168224299065,
+  "gap_fill": 0.5060993751859566,
+  "market_oversold": 0.14343618165274216,
+  "ml_ranker": 0.08247237767254986,
+  "momentum_rs": 0.09057231420579119,
+  "nr7_breakout": 0.005389578420957168,
+  "pullback_uptrend": 0.08982944139194139,
+  "short_term_reversal": 0.010327868852459017,
+  "trend_breakout": 0.23511491593398118,
+  "volume_breakout": 0.01868178001679261,
+  "zscore_reversion": 0.12090435396979599
+ },
+ "folds": [
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023
+ ],
+ "holdout": {
+  "n": 47044,
+  "brier_model": 0.09229324361470109,
+  "brier_baseline": 0.09680768613114926,
+  "brier_skill": 0.04663310008600219,
+  "log_loss_model": 0.30793270379456933,
+  "log_loss_baseline": 0.32038288580150553,
+  "auc": 0.8038924256434095,
+  "ece": 0.02113587486989661,
+  "calibration_bins": [
+   {
+    "bin": 0,
+    "predicted": 0.010541107014538321,
+    "observed": 0.010274215262523914,
+    "n": 14113
+   },
+   {
+    "bin": 1,
+    "predicted": 0.04780651528669703,
+    "observed": 0.056432884347422205,
+    "n": 4306
+   },
+   {
+    "bin": 2,
+    "predicted": 0.07294282473890709,
+    "observed": 0.08548850574712644,
+    "n": 4176
+   },
+   {
+    "bin": 3,
+    "predicted": 0.08095712964075884,
+    "observed": 0.10103002410694718,
+    "n": 4563
+   },
+   {
+    "bin": 4,
+    "predicted": 0.0981338261181068,
+    "observed": 0.13179386088425796,
+    "n": 3551
+   },
+   {
+    "bin": 5,
+    "predicted": 0.12631219704917312,
+    "observed": 0.15568760611205432,
+    "n": 5890
+   },
+   {
+    "bin": 6,
+    "predicted": 0.16412309654049792,
+    "observed": 0.21048387096774193,
+    "n": 3720
+   },
+   {
+    "bin": 7,
+    "predicted": 0.34625860165592687,
+    "observed": 0.39747211895910783,
+    "n": 6725
+   }
+  ],
+  "base_rate": 0.12853923986055607
+ }
+}

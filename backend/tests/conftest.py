@@ -16,10 +16,13 @@ def _isolated_home(tmp_path, monkeypatch):
     for k in list(os.environ):
         if k.startswith(("ALPACA_", "TELEGRAM_", "SMTP_")) or k == "SWINGDESK_PROXY_CREDENTIALS":
             monkeypatch.delenv(k, raising=False)
-    from swingdesk import db
+    from swingdesk import config, db
+    monkeypatch.setattr(config, "USER_CONFIG", tmp_path / "user.yaml")
+    config.get_settings(reload=True)
     db.reset_engines()
     yield
     db.reset_engines()
+    config._cached = None
 
 
 def make_synthetic_dataset(n_symbols: int = 12, start: str = "2004-01-01", end: str = "2026-06-30"):

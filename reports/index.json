@@ -1,0 +1,771 @@
+{
+ "run_id": "20261202-043911-5a830e",
+ "generated": "2026-12-02 04:43",
+ "strategies": [
+  {
+   "strategy": "trend_breakout",
+   "title": "Trend-following breakout",
+   "status": "REJECTED",
+   "params": {
+    "lookback": 55,
+    "stop_atr": 2.0,
+    "target_r": 2.0,
+    "max_hold": 25
+   },
+   "validation": {
+    "n_trades": 7785,
+    "expectancy_r": 0.042707499586106694,
+    "median_r": -1.0214146902048953,
+    "std_r": 1.3355573207954323,
+    "win_rate": 0.4333975594091201,
+    "profit_factor": 1.0755228379631259,
+    "avg_win_r": 1.4033274469687316,
+    "avg_loss_r": -0.998038748989948,
+    "avg_bars": 14.345022479126525,
+    "hit_target_rate": 0.22928709055876687,
+    "avg_cost_r": 0.052472388075417466,
+    "trade_sharpe": 0.031977286875767286,
+    "exit_reasons": {
+     "stop": 3348,
+     "time": 1938,
+     "target": 1513,
+     "stop_gap": 575,
+     "target_gap": 272,
+     "end_of_data": 139
+    }
+   },
+   "holdout": {
+    "n_trades": 5081,
+    "expectancy_r": 0.01845248883250522,
+    "median_r": -1.0261044317613388,
+    "std_r": 1.3546098755215645,
+    "win_rate": 0.40799055304074,
+    "profit_factor": 1.0310574645516402,
+    "avg_win_r": 1.5014874845163224,
+    "avg_loss_r": -1.0035992219562426,
+    "avg_bars": 13.569769730368037,
+    "hit_target_rate": 0.2574296398346782,
+    "avg_cost_r": 0.05331281646448474,
+    "trade_sharpe": 0.01362199491229936,
+    "exit_reasons": {
+     "stop": 2357,
+     "target": 1088,
+     "time": 1084,
+     "stop_gap": 332,
+     "target_gap": 220
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "deflated_sharpe",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.043R per trade after costs. Failed: positive expectancy, deflated sharpe, beats random entries, beats spy risk adjusted, holdout consistent."
+  },
+  {
+   "strategy": "pullback_uptrend",
+   "title": "Pullback in an uptrend",
+   "status": "REJECTED",
+   "params": {
+    "rsi2_max": 10,
+    "stop_atr": 2.0,
+    "target_r": 2.0,
+    "max_hold": 10
+   },
+   "validation": {
+    "n_trades": 10501,
+    "expectancy_r": 0.014759240442011348,
+    "median_r": -0.058545591796670064,
+    "std_r": 1.180714609236975,
+    "win_rate": 0.4838586801257023,
+    "profit_factor": 1.0338878819767783,
+    "avg_win_r": 0.9306245189757759,
+    "avg_loss_r": -0.8438222134749735,
+    "avg_bars": 7.913722502618798,
+    "hit_target_rate": 0.08922959718122084,
+    "avg_cost_r": 0.049120920281997736,
+    "trade_sharpe": 0.012500260712069413,
+    "exit_reasons": {
+     "time": 5847,
+     "stop": 3119,
+     "target": 794,
+     "stop_gap": 567,
+     "target_gap": 143,
+     "end_of_data": 31
+    }
+   },
+   "holdout": {
+    "n_trades": 7145,
+    "expectancy_r": 0.0659486838018707,
+    "median_r": 0.00014434324302642468,
+    "std_r": 1.0647167117239171,
+    "win_rate": 0.5000699790062981,
+    "profit_factor": 1.1629418744529283,
+    "avg_win_r": 0.9412405952734051,
+    "avg_loss_r": -0.8095882701980712,
+    "avg_bars": 8.236808957312807,
+    "hit_target_rate": 0.09587123862841147,
+    "avg_cost_r": 0.04723815242740366,
+    "trade_sharpe": 0.06194012273470477,
+    "exit_reasons": {
+     "time": 4260,
+     "stop": 1891,
+     "target": 551,
+     "stop_gap": 309,
+     "target_gap": 134
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "max_drawdown",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.015R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, max drawdown, beats random entries, beats spy risk adjusted."
+  },
+  {
+   "strategy": "bollinger_reversion",
+   "title": "Mean reversion: Bollinger + RSI",
+   "status": "REJECTED",
+   "params": {
+    "band_k": 2.0,
+    "stop_atr": 2.5,
+    "target_r": 1.0,
+    "max_hold": 10
+   },
+   "validation": {
+    "n_trades": 2024,
+    "expectancy_r": 0.04053967317864771,
+    "median_r": 0.12851698859933175,
+    "std_r": 0.9362043370618307,
+    "win_rate": 0.549901185770751,
+    "profit_factor": 1.1174374068192523,
+    "avg_win_r": 0.7014752292659653,
+    "avg_loss_r": -0.7669480040169445,
+    "avg_bars": 7.409584980237154,
+    "hit_target_rate": 0.2890316205533597,
+    "avg_cost_r": 0.036378659788564825,
+    "trade_sharpe": 0.04330216339936728,
+    "exit_reasons": {
+     "time": 924,
+     "target": 497,
+     "stop": 400,
+     "stop_gap": 112,
+     "target_gap": 88,
+     "end_of_data": 3
+    }
+   },
+   "holdout": {
+    "n_trades": 1277,
+    "expectancy_r": 0.04619435766148297,
+    "median_r": 0.0519486243551185,
+    "std_r": 0.787244504929902,
+    "win_rate": 0.5277995301487862,
+    "profit_factor": 1.1547860121212838,
+    "avg_win_r": 0.6529647498794988,
+    "avg_loss_r": -0.6320199779188531,
+    "avg_bars": 8.211433046202036,
+    "hit_target_rate": 0.2576350822239624,
+    "avg_cost_r": 0.03267534383772768,
+    "trade_sharpe": 0.05867853935112093,
+    "exit_reasons": {
+     "time": 704,
+     "target": 271,
+     "stop": 201,
+     "target_gap": 58,
+     "stop_gap": 43
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "max_drawdown",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.041R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, max drawdown, beats random entries, beats spy risk adjusted."
+  },
+  {
+   "strategy": "zscore_reversion",
+   "title": "Mean reversion: z-score extreme",
+   "status": "REJECTED",
+   "params": {
+    "z_max": -2.0,
+    "stop_atr": 3.0,
+    "target_r": 1.0,
+    "max_hold": 7
+   },
+   "validation": {
+    "n_trades": 11256,
+    "expectancy_r": -0.0054844650125689225,
+    "median_r": 0.03336278923826386,
+    "std_r": 0.6538492880683433,
+    "win_rate": 0.5200781805259417,
+    "profit_factor": 0.9793071600783156,
+    "avg_win_r": 0.4990734519697594,
+    "avg_loss_r": -0.552260112182978,
+    "avg_bars": 6.360874200426439,
+    "hit_target_rate": 0.11975835110163469,
+    "avg_cost_r": 0.02665566198032589,
+    "trade_sharpe": -0.008387965105493334,
+    "exit_reasons": {
+     "time": 8308,
+     "stop": 1296,
+     "target": 1157,
+     "stop_gap": 298,
+     "target_gap": 191,
+     "end_of_data": 6
+    }
+   },
+   "holdout": {
+    "n_trades": 6932,
+    "expectancy_r": 0.03877981770252826,
+    "median_r": 0.04388332457135684,
+    "std_r": 0.6107003993762545,
+    "win_rate": 0.5317368724754761,
+    "profit_factor": 1.1762047697982272,
+    "avg_win_r": 0.48682655773959527,
+    "avg_loss_r": -0.47000030668953247,
+    "avg_bars": 6.51731102135026,
+    "hit_target_rate": 0.11670513560300058,
+    "avg_cost_r": 0.02637780356058855,
+    "trade_sharpe": 0.06350056057296907,
+    "exit_reasons": {
+     "time": 5526,
+     "target": 678,
+     "stop": 483,
+     "target_gap": 131,
+     "stop_gap": 114
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "parameter_stability",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation expectancy -0.005R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, parameter stability, beats random entries, beats spy risk adjusted, holdout consistent."
+  },
+  {
+   "strategy": "momentum_rs",
+   "title": "Momentum / relative strength",
+   "status": "REJECTED",
+   "params": {
+    "min_rank": 0.8,
+    "stop_atr": 3.0,
+    "target_r": 2.0,
+    "max_hold": 25
+   },
+   "validation": {
+    "n_trades": 4211,
+    "expectancy_r": 0.02502934934848958,
+    "median_r": -0.05830631509119406,
+    "std_r": 1.050697428885493,
+    "win_rate": 0.4858703395867965,
+    "profit_factor": 1.0574134668833672,
+    "avg_win_r": 0.9487684554971451,
+    "avg_loss_r": -0.8479361061619719,
+    "avg_bars": 19.13298503918309,
+    "hit_target_rate": 0.09522678698646403,
+    "avg_cost_r": 0.033106848632484885,
+    "trade_sharpe": 0.023821652799739867,
+    "exit_reasons": {
+     "time": 2190,
+     "stop": 1303,
+     "target": 337,
+     "stop_gap": 236,
+     "end_of_data": 81,
+     "target_gap": 64
+    }
+   },
+   "holdout": {
+    "n_trades": 2693,
+    "expectancy_r": 0.04328380991124286,
+    "median_r": -0.08316222962867995,
+    "std_r": 1.1112182361530172,
+    "win_rate": 0.47307835128109915,
+    "profit_factor": 1.0959939412716608,
+    "avg_win_r": 1.044616152196895,
+    "avg_loss_r": -0.8557277503931412,
+    "avg_bars": 18.784626810248792,
+    "hit_target_rate": 0.1370219086520609,
+    "avg_cost_r": 0.03391219368671632,
+    "trade_sharpe": 0.0389516734904291,
+    "exit_reasons": {
+     "time": 1317,
+     "stop": 851,
+     "target": 297,
+     "stop_gap": 156,
+     "target_gap": 72
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.025R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, beats random entries, beats spy risk adjusted."
+  },
+  {
+   "strategy": "volume_breakout",
+   "title": "Volume-confirmed base breakout",
+   "status": "REJECTED",
+   "params": {
+    "max_base_atr": 3.0,
+    "min_vol_ratio": 1.5,
+    "target_r": 3.0,
+    "max_hold": 20,
+    "base_len": 15
+   },
+   "validation": {
+    "n_trades": 1188,
+    "expectancy_r": 0.06463698764576312,
+    "median_r": -0.06301960055975717,
+    "std_r": 1.2722791547313554,
+    "win_rate": 0.4781144781144781,
+    "profit_factor": 1.161651212198656,
+    "avg_win_r": 0.9715071416965825,
+    "avg_loss_r": -0.7661730889685359,
+    "avg_bars": 16.132154882154882,
+    "hit_target_rate": 0.01936026936026936,
+    "avg_cost_r": 0.036729240376129506,
+    "trade_sharpe": 0.05080409232941599,
+    "exit_reasons": {
+     "time": 752,
+     "stop": 345,
+     "stop_gap": 42,
+     "end_of_data": 26,
+     "target": 22,
+     "target_gap": 1
+    }
+   },
+   "holdout": {
+    "n_trades": 718,
+    "expectancy_r": 0.06704346205099042,
+    "median_r": 0.019639103955258298,
+    "std_r": 1.0698390572229932,
+    "win_rate": 0.5055710306406686,
+    "profit_factor": 1.167826890832317,
+    "avg_win_r": 0.9227651289186332,
+    "avg_loss_r": -0.8079620733657823,
+    "avg_bars": 16.38300835654596,
+    "hit_target_rate": 0.027855153203342618,
+    "avg_cost_r": 0.03623145400047919,
+    "trade_sharpe": 0.0626668671314139,
+    "exit_reasons": {
+     "time": 463,
+     "stop": 203,
+     "stop_gap": 32,
+     "target": 16,
+     "target_gap": 4
+    }
+   },
+   "failed_gates": [
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.065R per trade after costs. Failed: expectancy ci above zero, deflated sharpe, beats random entries, beats spy risk adjusted."
+  },
+  {
+   "strategy": "gap_and_go",
+   "title": "Gap-and-go continuation",
+   "status": "REJECTED",
+   "params": {
+    "min_gap": 0.03,
+    "min_vol_ratio": 3.0,
+    "target_r": 1.5,
+    "max_hold": 10
+   },
+   "validation": {
+    "n_trades": 261,
+    "expectancy_r": -0.017742437173609238,
+    "median_r": -0.0297911349238468,
+    "std_r": 0.9741577621751397,
+    "win_rate": 0.48659003831417624,
+    "profit_factor": 0.9587920072823803,
+    "avg_win_r": 0.8483850508062732,
+    "avg_loss_r": -0.8386244593634978,
+    "avg_bars": 6.781609195402299,
+    "hit_target_rate": 0.21839080459770116,
+    "avg_cost_r": 0.08414817519814714,
+    "trade_sharpe": -0.018213104552996826,
+    "exit_reasons": {
+     "time": 115,
+     "stop": 81,
+     "target": 52,
+     "stop_gap": 7,
+     "target_gap": 5,
+     "end_of_data": 1
+    }
+   },
+   "holdout": {
+    "n_trades": 226,
+    "expectancy_r": 0.07899756494952885,
+    "median_r": 0.0760593494791584,
+    "std_r": 1.0012267881474175,
+    "win_rate": 0.5309734513274337,
+    "profit_factor": 1.217331234041529,
+    "avg_win_r": 0.8333501481041755,
+    "avg_loss_r": -0.7749864914519581,
+    "avg_bars": 7.504424778761062,
+    "hit_target_rate": 0.2079646017699115,
+    "avg_cost_r": 0.08493959416242569,
+    "trade_sharpe": 0.07890077041955602,
+    "exit_reasons": {
+     "time": 119,
+     "stop": 50,
+     "target": 40,
+     "stop_gap": 10,
+     "target_gap": 7
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "parameter_stability",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation expectancy -0.018R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, parameter stability, beats random entries, beats spy risk adjusted, holdout consistent."
+  },
+  {
+   "strategy": "gap_fill",
+   "title": "Gap-down fill in an uptrend",
+   "status": "REJECTED",
+   "params": {
+    "min_gap": 0.02,
+    "stop_atr": 2.5,
+    "max_hold": 7
+   },
+   "validation": {
+    "n_trades": 4093,
+    "expectancy_r": -0.06910535302820707,
+    "median_r": 0.10464662430034948,
+    "std_r": 0.6173688073204193,
+    "win_rate": 0.6132421206938676,
+    "profit_factor": 0.7451944913392902,
+    "avg_win_r": 0.32956458488258766,
+    "avg_loss_r": -0.7012351977256769,
+    "avg_bars": 4.068898118739311,
+    "hit_target_rate": 0.5235768385047642,
+    "avg_cost_r": 0.03465773288342513,
+    "trade_sharpe": -0.1119352844017933,
+    "exit_reasons": {
+     "target": 1837,
+     "time": 1185,
+     "stop": 554,
+     "target_gap": 306,
+     "stop_gap": 207,
+     "end_of_data": 4
+    }
+   },
+   "holdout": {
+    "n_trades": 3180,
+    "expectancy_r": 0.00018143614973736166,
+    "median_r": 0.12422078709386053,
+    "std_r": 0.6724009007428062,
+    "win_rate": 0.6147798742138365,
+    "profit_factor": 1.0007356780775032,
+    "avg_win_r": 0.4014539618046999,
+    "avg_loss_r": -0.640216757854713,
+    "avg_bars": 4.483962264150944,
+    "hit_target_rate": 0.4889937106918239,
+    "avg_cost_r": 0.03744043118587056,
+    "trade_sharpe": 0.00026983329370458575,
+    "exit_reasons": {
+     "target": 1298,
+     "time": 1155,
+     "stop": 389,
+     "target_gap": 257,
+     "stop_gap": 81
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "max_drawdown",
+    "regime_consistency",
+    "sector_breadth",
+    "parameter_stability",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation expectancy -0.069R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, max drawdown, regime consistency, sector breadth, parameter stability, beats random entries, beats spy risk adjusted, holdout consistent."
+  },
+  {
+   "strategy": "short_term_reversal",
+   "title": "Short-term reversal (weekly losers)",
+   "status": "REJECTED",
+   "params": {
+    "max_rank": 0.05,
+    "stop_atr": 3.0,
+    "target_r": 1.5,
+    "max_hold": 5
+   },
+   "validation": {
+    "n_trades": 10000,
+    "expectancy_r": 0.0009386369767064792,
+    "median_r": 0.014107220605675902,
+    "std_r": 0.4884214344070742,
+    "win_rate": 0.5119,
+    "profit_factor": 1.0050348611980051,
+    "avg_win_r": 0.3660211263503063,
+    "avg_loss_r": -0.3819454570825964,
+    "avg_bars": 4.9054,
+    "hit_target_rate": 0.0089,
+    "avg_cost_r": 0.02680880343966719,
+    "trade_sharpe": 0.0019217767906642964,
+    "exit_reasons": {
+     "time": 9348,
+     "stop": 438,
+     "stop_gap": 87,
+     "target": 80,
+     "end_of_data": 38,
+     "target_gap": 9
+    }
+   },
+   "holdout": {
+    "n_trades": 6314,
+    "expectancy_r": -0.002240066421236436,
+    "median_r": -0.0031668766191049057,
+    "std_r": 0.47501696377707947,
+    "win_rate": 0.49667405764966743,
+    "profit_factor": 0.9876830119018906,
+    "avg_win_r": 0.3616616686694962,
+    "avg_loss_r": -0.361332527479933,
+    "avg_bars": 4.931897370921761,
+    "hit_target_rate": 0.009661070636680393,
+    "avg_cost_r": 0.026816964592347264,
+    "trade_sharpe": -0.004715760892883977,
+    "exit_reasons": {
+     "time": 5991,
+     "stop": 203,
+     "stop_gap": 59,
+     "target": 49,
+     "target_gap": 12
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "regime_consistency",
+    "parameter_stability",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.001R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, regime consistency, parameter stability, beats random entries, beats spy risk adjusted, holdout consistent."
+  },
+  {
+   "strategy": "market_oversold",
+   "title": "Market-wide oversold bounce",
+   "status": "REJECTED",
+   "params": {
+    "rsi2_max": 5,
+    "stop_atr": 2.0,
+    "target_r": 1.5,
+    "max_hold": 7,
+    "mkt_rsi2_max": 15
+   },
+   "validation": {
+    "n_trades": 3415,
+    "expectancy_r": 0.03388721635122016,
+    "median_r": 0.05676563693848651,
+    "std_r": 0.9969674595491629,
+    "win_rate": 0.5206442166910689,
+    "profit_factor": 1.0886698365796208,
+    "avg_win_r": 0.799125757212199,
+    "avg_loss_r": -0.7972637461721888,
+    "avg_bars": 5.678477306002928,
+    "hit_target_rate": 0.14026354319180087,
+    "avg_cost_r": 0.04686245461385302,
+    "trade_sharpe": 0.0339902932905596,
+    "exit_reasons": {
+     "time": 1941,
+     "stop": 823,
+     "target": 420,
+     "stop_gap": 172,
+     "target_gap": 59
+    }
+   },
+   "holdout": {
+    "n_trades": 2430,
+    "expectancy_r": 0.11365133296249925,
+    "median_r": 0.1195565606392546,
+    "std_r": 0.9323723100360425,
+    "win_rate": 0.5522633744855967,
+    "profit_factor": 1.3709460874891446,
+    "avg_win_r": 0.7605676920629538,
+    "avg_loss_r": -0.6842914555603041,
+    "avg_bars": 6.155967078189301,
+    "hit_target_rate": 0.15761316872427983,
+    "avg_cost_r": 0.045606761731601275,
+    "trade_sharpe": 0.12189479646613043,
+    "exit_reasons": {
+     "time": 1575,
+     "stop": 400,
+     "target": 308,
+     "target_gap": 75,
+     "stop_gap": 72
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.034R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, beats random entries, beats spy risk adjusted."
+  },
+  {
+   "strategy": "nr7_breakout",
+   "title": "Volatility contraction (NR7)",
+   "status": "REJECTED",
+   "params": {
+    "stop_atr": 2.5,
+    "target_r": 3.0,
+    "max_hold": 10
+   },
+   "validation": {
+    "n_trades": 11625,
+    "expectancy_r": -0.01711687264887029,
+    "median_r": -0.0005137306175616629,
+    "std_r": 0.8123964111765828,
+    "win_rate": 0.4997849462365591,
+    "profit_factor": 0.9488640469853704,
+    "avg_win_r": 0.6355048739400871,
+    "avg_loss_r": -0.6691774655434262,
+    "avg_bars": 8.972645161290323,
+    "hit_target_rate": 0.005161290322580645,
+    "avg_cost_r": 0.035291858165144935,
+    "trade_sharpe": -0.02106960643028956,
+    "exit_reasons": {
+     "time": 8728,
+     "stop": 2217,
+     "stop_gap": 440,
+     "end_of_data": 180,
+     "target": 53,
+     "target_gap": 7
+    }
+   },
+   "holdout": {
+    "n_trades": 7247,
+    "expectancy_r": 0.019697042818392005,
+    "median_r": 0.01497242738521738,
+    "std_r": 0.8880570776054774,
+    "win_rate": 0.5058644956533738,
+    "profit_factor": 1.0573872116842944,
+    "avg_win_r": 0.7174402855901462,
+    "avg_loss_r": -0.694608103230547,
+    "avg_bars": 9.008555264247274,
+    "hit_target_rate": 0.011177038774665379,
+    "avg_cost_r": 0.03701665691188015,
+    "trade_sharpe": 0.0221799288751826,
+    "exit_reasons": {
+     "time": 5466,
+     "stop": 1434,
+     "stop_gap": 266,
+     "target": 64,
+     "target_gap": 17
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "expectancy_ci_above_zero",
+    "deflated_sharpe",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation expectancy -0.017R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, beats random entries, beats spy risk adjusted, holdout consistent."
+  },
+  {
+   "strategy": "ml_ranker",
+   "title": "Machine-learning cross-sectional ranker",
+   "status": "REJECTED",
+   "params": {
+    "top_frac": 0.05,
+    "stop_atr": 2.0,
+    "target_r": 2.0,
+    "max_hold": 10
+   },
+   "validation": {
+    "n_trades": 10189,
+    "expectancy_r": 0.0419846525550083,
+    "median_r": 0.010936758117374542,
+    "std_r": 1.0192701844047896,
+    "win_rate": 0.5043674550986358,
+    "profit_factor": 1.105253038209557,
+    "avg_win_r": 0.874119048934057,
+    "avg_loss_r": -0.8048150826909187,
+    "avg_bars": 8.21385808224556,
+    "hit_target_rate": 0.08342329963686329,
+    "avg_cost_r": 0.0462180514909784,
+    "trade_sharpe": 0.04119089638585431,
+    "exit_reasons": {
+     "time": 6107,
+     "stop": 2719,
+     "target": 723,
+     "stop_gap": 455,
+     "target_gap": 127,
+     "end_of_data": 58
+    }
+   },
+   "holdout": {
+    "n_trades": 3801,
+    "expectancy_r": 0.06499863060795527,
+    "median_r": 0.00844971338313808,
+    "std_r": 1.0669926724235876,
+    "win_rate": 0.5027624309392266,
+    "profit_factor": 1.1591903712242666,
+    "avg_win_r": 0.9414111962675312,
+    "avg_loss_r": -0.8211518524478383,
+    "avg_bars": 8.134438305709024,
+    "hit_target_rate": 0.10523546435148645,
+    "avg_cost_r": 0.04760113050492884,
+    "trade_sharpe": 0.060917597925312955,
+    "exit_reasons": {
+     "time": 2194,
+     "stop": 1070,
+     "target": 319,
+     "stop_gap": 137,
+     "target_gap": 81
+    }
+   },
+   "failed_gates": [
+    "positive_expectancy",
+    "deflated_sharpe",
+    "max_drawdown",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.042R per trade after costs. Failed: positive expectancy, deflated sharpe, max drawdown, beats random entries, beats spy risk adjusted."
+  }
+ ],
+ "n_trials_total": 100,
+ "coverage": {
+  "mean": 0.7758,
+  "min": 0.6145
+ },
+ "seconds": 1554.2,
+ "accepted": [],
+ "headline": "No strategy passed every gate. The platform will not approve trades from any strategy."
+}

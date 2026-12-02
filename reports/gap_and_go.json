@@ -1,0 +1,2695 @@
+{
+ "strategy": "gap_and_go",
+ "title": "Gap-and-go continuation",
+ "family": "gap",
+ "description": "A stock gaps up strongly on heavy volume and closes near its high: buy next open expecting continuation. Stop under the gap day's low (structure).",
+ "run_id": "20261202-043911-5a830e",
+ "generated": "2026-12-02 04:43",
+ "params": {
+  "min_gap": 0.03,
+  "min_vol_ratio": 3.0,
+  "target_r": 1.5,
+  "max_hold": 10
+ },
+ "config_hash": "53cc0bd7ad55b7a5",
+ "selection": {
+  "method": "plateau-smoothed train expectancy (config + grid neighbours), min 50 trades",
+  "train_window": [
+   "2005-01-01",
+   "2018-12-31"
+  ],
+  "train_stats": {
+   "n_trades": 696,
+   "expectancy_r": -0.016949749063895302,
+   "median_r": -0.02669636185595191,
+   "std_r": 1.0803798865695324,
+   "win_rate": 0.48419540229885055,
+   "profit_factor": 0.9619673102916624,
+   "avg_win_r": 0.8854129823720162,
+   "avg_loss_r": -0.8640144858157118,
+   "avg_bars": 7.168103448275862,
+   "hit_target_rate": 0.1882183908045977,
+   "avg_cost_r": 0.09847246206547519,
+   "trade_sharpe": -0.015688693648041575,
+   "exit_reasons": {
+    "time": 327,
+    "stop": 223,
+    "target": 121,
+    "stop_gap": 15,
+    "target_gap": 10
+   }
+  },
+  "score": -0.030137836233503367
+ },
+ "walk_forward": {
+  "folds": [
+   {
+    "fold": "wf_2011",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 2.0,
+     "target_r": 2.5
+    },
+    "oos_n": 80,
+    "oos_expectancy_r": -0.34889851347457557
+   },
+   {
+    "fold": "wf_2012",
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5
+    },
+    "oos_n": 20,
+    "oos_expectancy_r": -0.26516330536227645
+   },
+   {
+    "fold": "wf_2013",
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5
+    },
+    "oos_n": 29,
+    "oos_expectancy_r": 0.29561282877606226
+   },
+   {
+    "fold": "wf_2014",
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5
+    },
+    "oos_n": 23,
+    "oos_expectancy_r": -0.13264409460722199
+   },
+   {
+    "fold": "wf_2015",
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5
+    },
+    "oos_n": 44,
+    "oos_expectancy_r": -0.23627259313798746
+   },
+   {
+    "fold": "wf_2016",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5
+    },
+    "oos_n": 68,
+    "oos_expectancy_r": 0.3517536631153969
+   },
+   {
+    "fold": "wf_2017",
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5
+    },
+    "oos_n": 32,
+    "oos_expectancy_r": -0.09984008106671688
+   },
+   {
+    "fold": "wf_2018",
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5
+    },
+    "oos_n": 38,
+    "oos_expectancy_r": -0.09383770532386393
+   },
+   {
+    "fold": "wf_2019",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5
+    },
+    "oos_n": 65,
+    "oos_expectancy_r": 0.13825528841798856
+   },
+   {
+    "fold": "wf_2020",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5
+    },
+    "oos_n": 63,
+    "oos_expectancy_r": -0.20709740884795963
+   },
+   {
+    "fold": "wf_2021",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5
+    },
+    "oos_n": 41,
+    "oos_expectancy_r": 0.2779399130651107
+   },
+   {
+    "fold": "wf_2022",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5
+    },
+    "oos_n": 38,
+    "oos_expectancy_r": -0.15895710987552755
+   },
+   {
+    "fold": "wf_2023",
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5
+    },
+    "oos_n": 58,
+    "oos_expectancy_r": -0.11755991803867893
+   }
+  ],
+  "oos_all": {
+   "n_trades": 599,
+   "expectancy_r": -0.044164443615082115,
+   "median_r": -0.06448556569771606,
+   "std_r": 1.0663019732992278,
+   "win_rate": 0.4657762938230384,
+   "profit_factor": 0.903341964142536,
+   "avg_win_r": 0.8861548166894282,
+   "avg_loss_r": -0.8552865486930774,
+   "avg_bars": 7.25542570951586,
+   "hit_target_rate": 0.14357262103505844,
+   "avg_cost_r": 0.0929715671504704,
+   "trade_sharpe": -0.04141832681640232,
+   "exit_reasons": {
+    "time": 299,
+    "stop": 193,
+    "target": 76,
+    "stop_gap": 20,
+    "target_gap": 10,
+    "end_of_data": 1
+   }
+  },
+  "oos_validation_era": {
+   "n_trades": 265,
+   "expectancy_r": -0.020844724513570136,
+   "median_r": -0.02232698391234536,
+   "std_r": 0.9803717844164809,
+   "win_rate": 0.49056603773584906,
+   "profit_factor": 0.9520374046133404,
+   "avg_win_r": 0.843431889344955,
+   "avg_loss_r": -0.8531110934143722,
+   "avg_bars": 6.784905660377358,
+   "hit_target_rate": 0.21509433962264152,
+   "avg_cost_r": 0.08468145813030212,
+   "trade_sharpe": -0.021262060827237042,
+   "exit_reasons": {
+    "time": 117,
+    "stop": 82,
+    "target": 52,
+    "stop_gap": 8,
+    "target_gap": 5,
+    "end_of_data": 1
+   }
+  },
+  "distinct_param_choices": 3,
+  "note": "Parameters re-selected each year using only data whose outcomes were known 25 business days before the test year."
+ },
+ "validation": {
+  "window": [
+   "2019-01-01",
+   "2023-12-31"
+  ],
+  "trades": {
+   "n_trades": 261,
+   "expectancy_r": -0.017742437173609238,
+   "median_r": -0.0297911349238468,
+   "std_r": 0.9741577621751397,
+   "win_rate": 0.48659003831417624,
+   "profit_factor": 0.9587920072823803,
+   "avg_win_r": 0.8483850508062732,
+   "avg_loss_r": -0.8386244593634978,
+   "avg_bars": 6.781609195402299,
+   "hit_target_rate": 0.21839080459770116,
+   "avg_cost_r": 0.08414817519814714,
+   "trade_sharpe": -0.018213104552996826,
+   "exit_reasons": {
+    "time": 115,
+    "stop": 81,
+    "target": 52,
+    "stop_gap": 7,
+    "target_gap": 5,
+    "end_of_data": 1
+   }
+  },
+  "bootstrap_expectancy": {
+   "estimate": -0.01774243717360924,
+   "lo": -0.15577603335666435,
+   "hi": 0.11016264418679415,
+   "n": 261
+  },
+  "bootstrap_trade_sharpe": {
+   "estimate": -0.01821310455299683,
+   "lo": -0.1646058606561153,
+   "hi": 0.1130108374846723,
+   "n": 261
+  },
+  "portfolio": {
+   "start": "2019-01-02",
+   "end": "2023-12-29",
+   "total_return": -0.004834493588632305,
+   "cagr": -0.0009710326121796786,
+   "sharpe": -0.006040659344783103,
+   "max_drawdown": 0.07820677579222868,
+   "vol_annual": 0.03845691999446695,
+   "n_trades": 247,
+   "expectancy_r": -0.005122602626381085,
+   "median_r": -0.032143029273471256,
+   "std_r": 0.9849522133796441,
+   "win_rate": 0.4817813765182186,
+   "profit_factor": 0.9880903610044934,
+   "avg_win_r": 0.8821424572178207,
+   "avg_loss_r": -0.8300018379502875,
+   "avg_bars": 6.765182186234818,
+   "hit_target_rate": 0.22672064777327935,
+   "avg_cost_r": 0.08446729042127114,
+   "trade_sharpe": -0.0052008641198987874,
+   "avg_exposure": 0.1215660377552958
+  },
+  "equity_curve": [
+   {
+    "date": "2019-01-02",
+    "equity": 100000.0
+   },
+   {
+    "date": "2019-01-09",
+    "equity": 100000.0
+   },
+   {
+    "date": "2019-01-16",
+    "equity": 100000.0
+   },
+   {
+    "date": "2019-01-24",
+    "equity": 100000.0
+   },
+   {
+    "date": "2019-01-31",
+    "equity": 100000.0
+   },
+   {
+    "date": "2019-02-07",
+    "equity": 100000.0
+   },
+   {
+    "date": "2019-02-14",
+    "equity": 101255.72
+   },
+   {
+    "date": "2019-02-22",
+    "equity": 101801.18
+   },
+   {
+    "date": "2019-03-01",
+    "equity": 101771.18
+   },
+   {
+    "date": "2019-03-08",
+    "equity": 101465.08
+   },
+   {
+    "date": "2019-03-15",
+    "equity": 101821.98
+   },
+   {
+    "date": "2019-03-22",
+    "equity": 101558.53
+   },
+   {
+    "date": "2019-03-29",
+    "equity": 102475.62
+   },
+   {
+    "date": "2019-04-05",
+    "equity": 102558.12
+   },
+   {
+    "date": "2019-04-12",
+    "equity": 102781.96
+   },
+   {
+    "date": "2019-04-22",
+    "equity": 102827.93
+   },
+   {
+    "date": "2019-04-29",
+    "equity": 102613.22
+   },
+   {
+    "date": "2019-05-06",
+    "equity": 102508.93
+   },
+   {
+    "date": "2019-05-13",
+    "equity": 102309.12
+   },
+   {
+    "date": "2019-05-20",
+    "equity": 102453.65
+   },
+   {
+    "date": "2019-05-28",
+    "equity": 102578.77
+   },
+   {
+    "date": "2019-06-04",
+    "equity": 103138.82
+   },
+   {
+    "date": "2019-06-11",
+    "equity": 103590.68
+   },
+   {
+    "date": "2019-06-18",
+    "equity": 103134.28
+   },
+   {
+    "date": "2019-06-25",
+    "equity": 103313.04
+   },
+   {
+    "date": "2019-07-02",
+    "equity": 104949.31
+   },
+   {
+    "date": "2019-07-10",
+    "equity": 105124.51
+   },
+   {
+    "date": "2019-07-17",
+    "equity": 105124.51
+   },
+   {
+    "date": "2019-07-24",
+    "equity": 105586.77
+   },
+   {
+    "date": "2019-07-31",
+    "equity": 105412.46
+   },
+   {
+    "date": "2019-08-07",
+    "equity": 104782.3
+   },
+   {
+    "date": "2019-08-14",
+    "equity": 104603.82
+   },
+   {
+    "date": "2019-08-21",
+    "equity": 104044.57
+   },
+   {
+    "date": "2019-08-28",
+    "equity": 103621.29
+   },
+   {
+    "date": "2019-09-05",
+    "equity": 104107.88
+   },
+   {
+    "date": "2019-09-12",
+    "equity": 103740.2
+   },
+   {
+    "date": "2019-09-19",
+    "equity": 103239.29
+   },
+   {
+    "date": "2019-09-26",
+    "equity": 103239.29
+   },
+   {
+    "date": "2019-10-03",
+    "equity": 103239.29
+   },
+   {
+    "date": "2019-10-10",
+    "equity": 103239.29
+   },
+   {
+    "date": "2019-10-17",
+    "equity": 103461.24
+   },
+   {
+    "date": "2019-10-24",
+    "equity": 103482.27
+   },
+   {
+    "date": "2019-10-31",
+    "equity": 103248.11
+   },
+   {
+    "date": "2019-11-07",
+    "equity": 104737.36
+   },
+   {
+    "date": "2019-11-14",
+    "equity": 103607.15
+   },
+   {
+    "date": "2019-11-21",
+    "equity": 103574.27
+   },
+   {
+    "date": "2019-11-29",
+    "equity": 103529.69
+   },
+   {
+    "date": "2019-12-06",
+    "equity": 103496.64
+   },
+   {
+    "date": "2019-12-13",
+    "equity": 103496.64
+   },
+   {
+    "date": "2019-12-20",
+    "equity": 103826.54
+   },
+   {
+    "date": "2019-12-30",
+    "equity": 103306.21
+   },
+   {
+    "date": "2020-01-07",
+    "equity": 103707.67
+   },
+   {
+    "date": "2020-01-14",
+    "equity": 103633.02
+   },
+   {
+    "date": "2020-01-22",
+    "equity": 104066.99
+   },
+   {
+    "date": "2020-01-29",
+    "equity": 103846.76
+   },
+   {
+    "date": "2020-02-05",
+    "equity": 103679.88
+   },
+   {
+    "date": "2020-02-12",
+    "equity": 103931.46
+   },
+   {
+    "date": "2020-02-20",
+    "equity": 104164.52
+   },
+   {
+    "date": "2020-02-27",
+    "equity": 103315.83
+   },
+   {
+    "date": "2020-03-05",
+    "equity": 103106.97
+   },
+   {
+    "date": "2020-03-12",
+    "equity": 99893.37
+   },
+   {
+    "date": "2020-03-19",
+    "equity": 99538.42
+   },
+   {
+    "date": "2020-03-26",
+    "equity": 99538.42
+   },
+   {
+    "date": "2020-04-02",
+    "equity": 99538.42
+   },
+   {
+    "date": "2020-04-09",
+    "equity": 99538.42
+   },
+   {
+    "date": "2020-04-17",
+    "equity": 99538.42
+   },
+   {
+    "date": "2020-04-24",
+    "equity": 99538.42
+   },
+   {
+    "date": "2020-05-01",
+    "equity": 98797.78
+   },
+   {
+    "date": "2020-05-08",
+    "equity": 99303.81
+   },
+   {
+    "date": "2020-05-15",
+    "equity": 99757.9
+   },
+   {
+    "date": "2020-05-22",
+    "equity": 100014.94
+   },
+   {
+    "date": "2020-06-01",
+    "equity": 100340.55
+   },
+   {
+    "date": "2020-06-08",
+    "equity": 100592.29
+   },
+   {
+    "date": "2020-06-15",
+    "equity": 99460.38
+   },
+   {
+    "date": "2020-06-22",
+    "equity": 99249.52
+   },
+   {
+    "date": "2020-06-29",
+    "equity": 99366.12
+   },
+   {
+    "date": "2020-07-07",
+    "equity": 99424.16
+   },
+   {
+    "date": "2020-07-14",
+    "equity": 99424.16
+   },
+   {
+    "date": "2020-07-21",
+    "equity": 99424.16
+   },
+   {
+    "date": "2020-07-28",
+    "equity": 99255.15
+   },
+   {
+    "date": "2020-08-04",
+    "equity": 100659.02
+   },
+   {
+    "date": "2020-08-11",
+    "equity": 101223.09
+   },
+   {
+    "date": "2020-08-18",
+    "equity": 101017.88
+   },
+   {
+    "date": "2020-08-25",
+    "equity": 100964.95
+   },
+   {
+    "date": "2020-09-01",
+    "equity": 101726.26
+   },
+   {
+    "date": "2020-09-09",
+    "equity": 100803.11
+   },
+   {
+    "date": "2020-09-16",
+    "equity": 100803.11
+   },
+   {
+    "date": "2020-09-23",
+    "equity": 100618.77
+   },
+   {
+    "date": "2020-09-30",
+    "equity": 100089.03
+   },
+   {
+    "date": "2020-10-07",
+    "equity": 100089.03
+   },
+   {
+    "date": "2020-10-14",
+    "equity": 100089.03
+   },
+   {
+    "date": "2020-10-21",
+    "equity": 100089.03
+   },
+   {
+    "date": "2020-10-28",
+    "equity": 99340.55
+   },
+   {
+    "date": "2020-11-04",
+    "equity": 99108.64
+   },
+   {
+    "date": "2020-11-11",
+    "equity": 99204.0
+   },
+   {
+    "date": "2020-11-18",
+    "equity": 99673.11
+   },
+   {
+    "date": "2020-11-25",
+    "equity": 100357.31
+   },
+   {
+    "date": "2020-12-03",
+    "equity": 100050.09
+   },
+   {
+    "date": "2020-12-10",
+    "equity": 99933.8
+   },
+   {
+    "date": "2020-12-17",
+    "equity": 99903.11
+   },
+   {
+    "date": "2020-12-24",
+    "equity": 99913.23
+   },
+   {
+    "date": "2021-01-04",
+    "equity": 100184.29
+   },
+   {
+    "date": "2021-01-11",
+    "equity": 100184.29
+   },
+   {
+    "date": "2021-01-19",
+    "equity": 100184.29
+   },
+   {
+    "date": "2021-01-26",
+    "equity": 99121.48
+   },
+   {
+    "date": "2021-02-02",
+    "equity": 99306.59
+   },
+   {
+    "date": "2021-02-09",
+    "equity": 99789.65
+   },
+   {
+    "date": "2021-02-17",
+    "equity": 100116.56
+   },
+   {
+    "date": "2021-02-24",
+    "equity": 100653.38
+   },
+   {
+    "date": "2021-03-03",
+    "equity": 101345.41
+   },
+   {
+    "date": "2021-03-10",
+    "equity": 101345.41
+   },
+   {
+    "date": "2021-03-17",
+    "equity": 101345.41
+   },
+   {
+    "date": "2021-03-24",
+    "equity": 101345.41
+   },
+   {
+    "date": "2021-03-31",
+    "equity": 101168.57
+   },
+   {
+    "date": "2021-04-08",
+    "equity": 101360.58
+   },
+   {
+    "date": "2021-04-15",
+    "equity": 101241.97
+   },
+   {
+    "date": "2021-04-22",
+    "equity": 101022.27
+   },
+   {
+    "date": "2021-04-29",
+    "equity": 101051.93
+   },
+   {
+    "date": "2021-05-06",
+    "equity": 100835.93
+   },
+   {
+    "date": "2021-05-13",
+    "equity": 100835.93
+   },
+   {
+    "date": "2021-05-20",
+    "equity": 100835.93
+   },
+   {
+    "date": "2021-05-27",
+    "equity": 100835.93
+   },
+   {
+    "date": "2021-06-04",
+    "equity": 101711.82
+   },
+   {
+    "date": "2021-06-11",
+    "equity": 101152.28
+   },
+   {
+    "date": "2021-06-18",
+    "equity": 101221.24
+   },
+   {
+    "date": "2021-06-25",
+    "equity": 101221.24
+   },
+   {
+    "date": "2021-07-02",
+    "equity": 102335.76
+   },
+   {
+    "date": "2021-07-12",
+    "equity": 102449.24
+   },
+   {
+    "date": "2021-07-19",
+    "equity": 102449.24
+   },
+   {
+    "date": "2021-07-26",
+    "equity": 102459.31
+   },
+   {
+    "date": "2021-08-02",
+    "equity": 102625.12
+   },
+   {
+    "date": "2021-08-09",
+    "equity": 103640.22
+   },
+   {
+    "date": "2021-08-16",
+    "equity": 103897.57
+   },
+   {
+    "date": "2021-08-23",
+    "equity": 104377.65
+   },
+   {
+    "date": "2021-08-30",
+    "equity": 104833.22
+   },
+   {
+    "date": "2021-09-07",
+    "equity": 104309.88
+   },
+   {
+    "date": "2021-09-14",
+    "equity": 104626.98
+   },
+   {
+    "date": "2021-09-21",
+    "equity": 104006.1
+   },
+   {
+    "date": "2021-09-28",
+    "equity": 104006.1
+   },
+   {
+    "date": "2021-10-05",
+    "equity": 103816.18
+   },
+   {
+    "date": "2021-10-12",
+    "equity": 103888.72
+   },
+   {
+    "date": "2021-10-19",
+    "equity": 103806.98
+   },
+   {
+    "date": "2021-10-26",
+    "equity": 104035.51
+   },
+   {
+    "date": "2021-11-02",
+    "equity": 105278.41
+   },
+   {
+    "date": "2021-11-09",
+    "equity": 106061.65
+   },
+   {
+    "date": "2021-11-16",
+    "equity": 104763.55
+   },
+   {
+    "date": "2021-11-23",
+    "equity": 105026.35
+   },
+   {
+    "date": "2021-12-01",
+    "equity": 105026.35
+   },
+   {
+    "date": "2021-12-08",
+    "equity": 104963.38
+   },
+   {
+    "date": "2021-12-15",
+    "equity": 105771.98
+   },
+   {
+    "date": "2021-12-22",
+    "equity": 105446.4
+   },
+   {
+    "date": "2021-12-30",
+    "equity": 105734.43
+   },
+   {
+    "date": "2022-01-06",
+    "equity": 105844.58
+   },
+   {
+    "date": "2022-01-13",
+    "equity": 105737.04
+   },
+   {
+    "date": "2022-01-21",
+    "equity": 104641.4
+   },
+   {
+    "date": "2022-01-28",
+    "equity": 104637.75
+   },
+   {
+    "date": "2022-02-04",
+    "equity": 104735.02
+   },
+   {
+    "date": "2022-02-11",
+    "equity": 104548.06
+   },
+   {
+    "date": "2022-02-18",
+    "equity": 103821.43
+   },
+   {
+    "date": "2022-02-28",
+    "equity": 103853.28
+   },
+   {
+    "date": "2022-03-07",
+    "equity": 104569.5
+   },
+   {
+    "date": "2022-03-14",
+    "equity": 104370.99
+   },
+   {
+    "date": "2022-03-21",
+    "equity": 104370.99
+   },
+   {
+    "date": "2022-03-28",
+    "equity": 104370.99
+   },
+   {
+    "date": "2022-04-04",
+    "equity": 104370.99
+   },
+   {
+    "date": "2022-04-11",
+    "equity": 104370.99
+   },
+   {
+    "date": "2022-04-19",
+    "equity": 104371.28
+   },
+   {
+    "date": "2022-04-26",
+    "equity": 103421.92
+   },
+   {
+    "date": "2022-05-03",
+    "equity": 103402.6
+   },
+   {
+    "date": "2022-05-10",
+    "equity": 101353.96
+   },
+   {
+    "date": "2022-05-17",
+    "equity": 101866.85
+   },
+   {
+    "date": "2022-05-24",
+    "equity": 100706.58
+   },
+   {
+    "date": "2022-06-01",
+    "equity": 100070.49
+   },
+   {
+    "date": "2022-06-08",
+    "equity": 100089.24
+   },
+   {
+    "date": "2022-06-15",
+    "equity": 99656.87
+   },
+   {
+    "date": "2022-06-23",
+    "equity": 99462.35
+   },
+   {
+    "date": "2022-06-30",
+    "equity": 100165.23
+   },
+   {
+    "date": "2022-07-08",
+    "equity": 100165.23
+   },
+   {
+    "date": "2022-07-15",
+    "equity": 100165.23
+   },
+   {
+    "date": "2022-07-22",
+    "equity": 100657.66
+   },
+   {
+    "date": "2022-07-29",
+    "equity": 101576.98
+   },
+   {
+    "date": "2022-08-05",
+    "equity": 101510.95
+   },
+   {
+    "date": "2022-08-12",
+    "equity": 101223.01
+   },
+   {
+    "date": "2022-08-19",
+    "equity": 101108.97
+   },
+   {
+    "date": "2022-08-26",
+    "equity": 101108.97
+   },
+   {
+    "date": "2022-09-02",
+    "equity": 101108.97
+   },
+   {
+    "date": "2022-09-12",
+    "equity": 101088.27
+   },
+   {
+    "date": "2022-09-19",
+    "equity": 101156.11
+   },
+   {
+    "date": "2022-09-26",
+    "equity": 100388.85
+   },
+   {
+    "date": "2022-10-03",
+    "equity": 100388.85
+   },
+   {
+    "date": "2022-10-10",
+    "equity": 100388.85
+   },
+   {
+    "date": "2022-10-17",
+    "equity": 100086.35
+   },
+   {
+    "date": "2022-10-24",
+    "equity": 100131.4
+   },
+   {
+    "date": "2022-10-31",
+    "equity": 100999.54
+   },
+   {
+    "date": "2022-11-07",
+    "equity": 100712.01
+   },
+   {
+    "date": "2022-11-14",
+    "equity": 101396.96
+   },
+   {
+    "date": "2022-11-21",
+    "equity": 101385.36
+   },
+   {
+    "date": "2022-11-29",
+    "equity": 101902.13
+   },
+   {
+    "date": "2022-12-06",
+    "equity": 102580.53
+   },
+   {
+    "date": "2022-12-13",
+    "equity": 102607.74
+   },
+   {
+    "date": "2022-12-20",
+    "equity": 102585.17
+   },
+   {
+    "date": "2022-12-28",
+    "equity": 102752.16
+   },
+   {
+    "date": "2023-01-05",
+    "equity": 102752.16
+   },
+   {
+    "date": "2023-01-12",
+    "equity": 102949.35
+   },
+   {
+    "date": "2023-01-20",
+    "equity": 103036.74
+   },
+   {
+    "date": "2023-01-27",
+    "equity": 103234.08
+   },
+   {
+    "date": "2023-02-03",
+    "equity": 104837.15
+   },
+   {
+    "date": "2023-02-10",
+    "equity": 101778.9
+   },
+   {
+    "date": "2023-02-17",
+    "equity": 101488.0
+   },
+   {
+    "date": "2023-02-27",
+    "equity": 100784.56
+   },
+   {
+    "date": "2023-03-06",
+    "equity": 101204.4
+   },
+   {
+    "date": "2023-03-13",
+    "equity": 100977.68
+   },
+   {
+    "date": "2023-03-20",
+    "equity": 100956.75
+   },
+   {
+    "date": "2023-03-27",
+    "equity": 100956.75
+   },
+   {
+    "date": "2023-04-03",
+    "equity": 100956.75
+   },
+   {
+    "date": "2023-04-11",
+    "equity": 100956.75
+   },
+   {
+    "date": "2023-04-18",
+    "equity": 100956.75
+   },
+   {
+    "date": "2023-04-25",
+    "equity": 100871.48
+   },
+   {
+    "date": "2023-05-02",
+    "equity": 100517.19
+   },
+   {
+    "date": "2023-05-09",
+    "equity": 100396.52
+   },
+   {
+    "date": "2023-05-16",
+    "equity": 100392.03
+   },
+   {
+    "date": "2023-05-23",
+    "equity": 100184.17
+   },
+   {
+    "date": "2023-05-31",
+    "equity": 101458.62
+   },
+   {
+    "date": "2023-06-07",
+    "equity": 100591.28
+   },
+   {
+    "date": "2023-06-14",
+    "equity": 100643.88
+   },
+   {
+    "date": "2023-06-22",
+    "equity": 100332.82
+   },
+   {
+    "date": "2023-06-29",
+    "equity": 99792.72
+   },
+   {
+    "date": "2023-07-07",
+    "equity": 99792.72
+   },
+   {
+    "date": "2023-07-14",
+    "equity": 99792.72
+   },
+   {
+    "date": "2023-07-21",
+    "equity": 99642.06
+   },
+   {
+    "date": "2023-07-28",
+    "equity": 99968.48
+   },
+   {
+    "date": "2023-08-04",
+    "equity": 99860.64
+   },
+   {
+    "date": "2023-08-11",
+    "equity": 99689.22
+   },
+   {
+    "date": "2023-08-18",
+    "equity": 99848.8
+   },
+   {
+    "date": "2023-08-25",
+    "equity": 99848.8
+   },
+   {
+    "date": "2023-09-01",
+    "equity": 99785.68
+   },
+   {
+    "date": "2023-09-11",
+    "equity": 99563.61
+   },
+   {
+    "date": "2023-09-18",
+    "equity": 99563.61
+   },
+   {
+    "date": "2023-09-25",
+    "equity": 99563.61
+   },
+   {
+    "date": "2023-10-02",
+    "equity": 99563.61
+   },
+   {
+    "date": "2023-10-09",
+    "equity": 99292.93
+   },
+   {
+    "date": "2023-10-16",
+    "equity": 99998.51
+   },
+   {
+    "date": "2023-10-23",
+    "equity": 99194.02
+   },
+   {
+    "date": "2023-10-30",
+    "equity": 99194.02
+   },
+   {
+    "date": "2023-11-06",
+    "equity": 100148.66
+   },
+   {
+    "date": "2023-11-13",
+    "equity": 99896.41
+   },
+   {
+    "date": "2023-11-20",
+    "equity": 100271.25
+   },
+   {
+    "date": "2023-11-28",
+    "equity": 100507.3
+   },
+   {
+    "date": "2023-12-05",
+    "equity": 100766.92
+   },
+   {
+    "date": "2023-12-12",
+    "equity": 100828.13
+   },
+   {
+    "date": "2023-12-19",
+    "equity": 99803.49
+   },
+   {
+    "date": "2023-12-27",
+    "equity": 99717.55
+   },
+   {
+    "date": "2023-12-29",
+    "equity": 99516.55
+   }
+  ],
+  "monte_carlo": {
+   "risk_per_trade": 0.005,
+   "runs": 1000,
+   "max_dd_median": 0.0900743596857953,
+   "max_dd_p95": 0.12719344582592862,
+   "max_dd_p99": 0.14126967994436243,
+   "final_return_median": -0.025895603904280362,
+   "prob_loss_bootstrap": 0.627,
+   "final_return_p05_bootstrap": -0.14013339555350246
+  },
+  "skipped_gap_entries": 10
+ },
+ "multiple_testing": {
+  "sr": -0.0039013034992481646,
+  "sr_annual": -0.06193127308798024,
+  "skew": -0.6684056940571702,
+  "kurtosis": 14.065435808464496,
+  "t": 3522,
+  "n_trials": 100,
+  "trial_sr_var": 0.00047498176020281256,
+  "sr0": 0.055152152448439,
+  "sr0_annual": 0.8755132778909499,
+  "psr": 0.4083496884548215,
+  "dsr": 0.00022523159366712842,
+  "explanation": "Deflated Sharpe ratio: probability that the train-period Sharpe of the selected configuration beats the best Sharpe expected by luck among 100 configurations ever tried."
+ },
+ "robustness": {
+  "regimes": {
+   "bull_quiet": {
+    "n": 509,
+    "expectancy_r": -0.02354109950379876,
+    "win_rate": 0.4675834970530452,
+    "help": "SPY above its 200-day average with annualized 20-day volatility under 18%"
+   },
+   "bull_volatile": {
+    "n": 70,
+    "expectancy_r": 0.10078483819294536,
+    "win_rate": 0.5571428571428572,
+    "help": "SPY above its 200-day average but volatility of 18% or more"
+   },
+   "bear": {
+    "n": 135,
+    "expectancy_r": -0.1245861437110068,
+    "win_rate": 0.4666666666666667,
+    "help": "SPY below its 200-day average and not range-bound"
+   },
+   "chop": {
+    "n": 249,
+    "expectancy_r": 0.02227147468535054,
+    "win_rate": 0.5140562248995983,
+    "help": "SPY's 3-month return within +/-3% (range-bound)"
+   }
+  },
+  "episodes": {
+   "2008 financial crisis": {
+    "n": 57,
+    "expectancy_r": -0.3443350373116181,
+    "win_rate": 0.3684210526315789
+   },
+   "2011 debt-ceiling selloff": {
+    "n": 3,
+    "expectancy_r": -1.0686480077222893,
+    "win_rate": 0.0
+   },
+   "2015-16 chop": {
+    "n": 40,
+    "expectancy_r": -0.16226335403478548,
+    "win_rate": 0.425
+   },
+   "2018 Q4 selloff": {
+    "n": 15,
+    "expectancy_r": -0.17614359884132696,
+    "win_rate": 0.3333333333333333
+   },
+   "2020 COVID crash": {
+    "n": 10,
+    "expectancy_r": -1.0811891581975694,
+    "win_rate": 0.1
+   },
+   "2022 bear market": {
+    "n": 30,
+    "expectancy_r": -0.35702510485346056,
+    "win_rate": 0.3
+   },
+   "Bull year 2013": {
+    "n": 45,
+    "expectancy_r": 0.3179814815793868,
+    "win_rate": 0.5777777777777777
+   },
+   "Bull year 2017": {
+    "n": 56,
+    "expectancy_r": 0.0064036585287422666,
+    "win_rate": 0.44642857142857145
+   },
+   "Bull year 2019": {
+    "n": 67,
+    "expectancy_r": 0.1508426554250067,
+    "win_rate": 0.5522388059701493
+   },
+   "Bull year 2021": {
+    "n": 41,
+    "expectancy_r": 0.2779399130651107,
+    "win_rate": 0.5853658536585366
+   },
+   "Bull year 2023": {
+    "n": 58,
+    "expectancy_r": -0.11755991803867893,
+    "win_rate": 0.46551724137931033
+   }
+  },
+  "sectors": {
+   "Communication Services": {
+    "n": 25,
+    "expectancy_r": 0.23510645291479762
+   },
+   "Consumer Discretionary": {
+    "n": 156,
+    "expectancy_r": 0.00511325061012412
+   },
+   "Consumer Staples": {
+    "n": 75,
+    "expectancy_r": 0.2042515520985012
+   },
+   "Energy": {
+    "n": 15,
+    "expectancy_r": 0.014269990684648348
+   },
+   "Financials": {
+    "n": 73,
+    "expectancy_r": -0.20149400881603188
+   },
+   "Health Care": {
+    "n": 114,
+    "expectancy_r": -0.22384808730935574
+   },
+   "Industrials": {
+    "n": 105,
+    "expectancy_r": 0.05682993516774318
+   },
+   "Information Technology": {
+    "n": 155,
+    "expectancy_r": -0.0054029614193422506
+   },
+   "Materials": {
+    "n": 29,
+    "expectancy_r": -0.22184827974041502
+   },
+   "Real Estate": {
+    "n": 13,
+    "expectancy_r": -0.4308752750526207
+   },
+   "Unknown": {
+    "n": 195,
+    "expectancy_r": 0.048777592158646584
+   },
+   "Utilities": {
+    "n": 8,
+    "expectancy_r": -0.0984811528157162
+   }
+  },
+  "by_year": {
+   "2005": {
+    "n": 51,
+    "expectancy_r": -0.015202248947370491,
+    "total_r": -0.775314696315895
+   },
+   "2006": {
+    "n": 57,
+    "expectancy_r": 0.11993756709129827,
+    "total_r": 6.836441324204001
+   },
+   "2007": {
+    "n": 47,
+    "expectancy_r": -0.23849838822010191,
+    "total_r": -11.20942424634479
+   },
+   "2008": {
+    "n": 35,
+    "expectancy_r": -0.24760904170056883,
+    "total_r": -8.666316459519908
+   },
+   "2009": {
+    "n": 56,
+    "expectancy_r": -0.1691380202203583,
+    "total_r": -9.471729132340064
+   },
+   "2010": {
+    "n": 38,
+    "expectancy_r": -0.3557169969703135,
+    "total_r": -13.517245884871913
+   },
+   "2011": {
+    "n": 37,
+    "expectancy_r": -0.17425265572755574,
+    "total_r": -6.447348261919562
+   },
+   "2012": {
+    "n": 39,
+    "expectancy_r": -0.16684898390299222,
+    "total_r": -6.5071103722166965
+   },
+   "2013": {
+    "n": 45,
+    "expectancy_r": 0.3179814815793868,
+    "total_r": 14.309166671072408
+   },
+   "2014": {
+    "n": 40,
+    "expectancy_r": 0.17862675963073543,
+    "total_r": 7.145070385229417
+   },
+   "2015": {
+    "n": 61,
+    "expectancy_r": -0.23066178205412102,
+    "total_r": -14.070368705301382
+   },
+   "2016": {
+    "n": 68,
+    "expectancy_r": 0.3517536631153969,
+    "total_r": 23.91924909184699
+   },
+   "2017": {
+    "n": 56,
+    "expectancy_r": 0.006403658528742259,
+    "total_r": 0.3586048776095665
+   },
+   "2018": {
+    "n": 66,
+    "expectancy_r": 0.09544394030904084,
+    "total_r": 6.299300060396695
+   },
+   "2019": {
+    "n": 67,
+    "expectancy_r": 0.15084265542500672,
+    "total_r": 10.10645791347545
+   },
+   "2020": {
+    "n": 63,
+    "expectancy_r": -0.20709740884795966,
+    "total_r": -13.047136757421459
+   },
+   "2021": {
+    "n": 41,
+    "expectancy_r": 0.2779399130651106,
+    "total_r": 11.395536435669536
+   },
+   "2022": {
+    "n": 38,
+    "expectancy_r": -0.15895710987552752,
+    "total_r": -6.040370175270046
+   },
+   "2023": {
+    "n": 58,
+    "expectancy_r": -0.11755991803867893,
+    "total_r": -6.818475246243378
+   }
+  },
+  "scope": "train + validation trades of the selected configuration (holdout excluded)"
+ },
+ "sensitivity": {
+  "grid_size": 8,
+  "positive_share": 0.0,
+  "chosen_expectancy_r": -0.016949749063895302,
+  "neighbour_mean_expectancy_r": -0.034533865290039385,
+  "neighbour_ratio": null,
+  "best_expectancy_r": -0.016949749063895302,
+  "worst_expectancy_r": -0.05747533236191092,
+  "heatmap": {
+   "x_param": "min_gap",
+   "y_param": "min_vol_ratio",
+   "averaged_over": [
+    "target_r"
+   ],
+   "cells": [
+    {
+     "x": 0.03,
+     "y": 2.0,
+     "expectancy_r": -0.05278102716554372
+    },
+    {
+     "x": 0.03,
+     "y": 3.0,
+     "expectancy_r": -0.021436937901923372
+    },
+    {
+     "x": 0.05,
+     "y": 2.0,
+     "expectancy_r": -0.052731274670462715
+    },
+    {
+     "x": 0.05,
+     "y": 3.0,
+     "expectancy_r": -0.033533136274119635
+    }
+   ]
+  },
+  "all": [
+   {
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 2.0,
+     "target_r": 1.5,
+     "max_hold": 10
+    },
+    "n_trades": 1210,
+    "expectancy_r": -0.05747533236191092,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 2.0,
+     "target_r": 2.5,
+     "max_hold": 10
+    },
+    "n_trades": 1211,
+    "expectancy_r": -0.048086721969176516,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5,
+     "max_hold": 10
+    },
+    "n_trades": 696,
+    "expectancy_r": -0.016949749063895302,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.03,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5,
+     "max_hold": 10
+    },
+    "n_trades": 697,
+    "expectancy_r": -0.02592412673995144,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 2.0,
+     "target_r": 1.5,
+     "max_hold": 10
+    },
+    "n_trades": 592,
+    "expectancy_r": -0.05383516044101778,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 2.0,
+     "target_r": 2.5,
+     "max_hold": 10
+    },
+    "n_trades": 592,
+    "expectancy_r": -0.05162738889990765,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 1.5,
+     "max_hold": 10
+    },
+    "n_trades": 427,
+    "expectancy_r": -0.0202021367682558,
+    "sharpe": null
+   },
+   {
+    "params": {
+     "min_gap": 0.05,
+     "min_vol_ratio": 3.0,
+     "target_r": 2.5,
+     "max_hold": 10
+    },
+    "n_trades": 427,
+    "expectancy_r": -0.046864135779983475,
+    "sharpe": null
+   }
+  ]
+ },
+ "benchmarks": {
+  "spy": {
+   "validation": {
+    "start": "2019-01-02",
+    "end": "2023-12-29",
+    "total_return": 1.0615685157087849,
+    "cagr": 0.1560753315072354,
+    "sharpe": 0.7964672354572316,
+    "max_drawdown": 0.3371726378600285,
+    "vol_annual": 0.20995733607401876
+   },
+   "train": {
+    "start": "2005-01-03",
+    "end": "2018-12-31",
+    "total_return": 1.754228774719556,
+    "cagr": 0.07510306169560832,
+    "sharpe": 0.4813881720646987,
+    "max_drawdown": 0.5518946034885661,
+    "vol_annual": 0.18684116834684164
+   }
+  },
+  "random": {
+   "runs": 100,
+   "entry_probability": 0.0004839606897830521,
+   "stop_atr": 1.6462480109058573,
+   "target_r": 1.5909514052321188,
+   "mean_expectancy_r": 0.021879383891525293,
+   "p95_expectancy_r": 0.13576583252281416,
+   "strategy_expectancy_r": -0.017742437173609238,
+   "p_value": 0.7425742574257426,
+   "explanation": "Share of random-entry runs (same exits, same period, same universe) that did at least as well."
+  }
+ },
+ "data_disclosure": {
+  "universe": [
+   "Point-in-time membership reconstructed from Wikipedia 'Selected changes' (not exhaustive).",
+   "854 symbols were S&P 500 members at some point since 2004-01-01.",
+   "Changes between 2026-08 and 2026-12 snapshots assigned effective date 2026-10-01 (exact dates unknown)."
+  ],
+  "coverage": {
+   "by_year": [
+    {
+     "date": "2005-06-30",
+     "members": 511,
+     "with_data": 314,
+     "coverage": 0.6145
+    },
+    {
+     "date": "2006-06-30",
+     "members": 512,
+     "with_data": 320,
+     "coverage": 0.625
+    },
+    {
+     "date": "2007-06-30",
+     "members": 512,
+     "with_data": 324,
+     "coverage": 0.6328
+    },
+    {
+     "date": "2008-06-30",
+     "members": 508,
+     "with_data": 333,
+     "coverage": 0.6555
+    },
+    {
+     "date": "2009-06-30",
+     "members": 507,
+     "with_data": 338,
+     "coverage": 0.6667
+    },
+    {
+     "date": "2010-06-30",
+     "members": 506,
+     "with_data": 342,
+     "coverage": 0.6759
+    },
+    {
+     "date": "2011-06-30",
+     "members": 504,
+     "with_data": 345,
+     "coverage": 0.6845
+    },
+    {
+     "date": "2012-06-30",
+     "members": 504,
+     "with_data": 359,
+     "coverage": 0.7123
+    },
+    {
+     "date": "2013-06-30",
+     "members": 503,
+     "with_data": 370,
+     "coverage": 0.7356
+    },
+    {
+     "date": "2014-06-30",
+     "members": 501,
+     "with_data": 377,
+     "coverage": 0.7525
+    },
+    {
+     "date": "2015-06-30",
+     "members": 503,
+     "with_data": 386,
+     "coverage": 0.7674
+    },
+    {
+     "date": "2016-06-30",
+     "members": 506,
+     "with_data": 407,
+     "coverage": 0.8043
+    },
+    {
+     "date": "2017-06-30",
+     "members": 506,
+     "with_data": 420,
+     "coverage": 0.83
+    },
+    {
+     "date": "2018-06-30",
+     "members": 506,
+     "with_data": 429,
+     "coverage": 0.8478
+    },
+    {
+     "date": "2019-06-30",
+     "members": 506,
+     "with_data": 442,
+     "coverage": 0.8735
+    },
+    {
+     "date": "2020-06-30",
+     "members": 506,
+     "with_data": 457,
+     "coverage": 0.9032
+    },
+    {
+     "date": "2021-06-30",
+     "members": 506,
+     "with_data": 498,
+     "coverage": 0.9842
+    },
+    {
+     "date": "2022-06-30",
+     "members": 504,
+     "with_data": 497,
+     "coverage": 0.9861
+    },
+    {
+     "date": "2023-06-30",
+     "members": 504,
+     "with_data": 498,
+     "coverage": 0.9881
+    }
+   ],
+   "mean_coverage": 0.7758,
+   "min_coverage": 0.6145,
+   "symbols_without_data": 159,
+   "symbols_without_data_sample": [
+    "ABK",
+    "ABS",
+    "ACAS",
+    "ACE",
+    "AET",
+    "AGN",
+    "AKS",
+    "AMTM",
+    "ANDV",
+    "ANR",
+    "ANSS",
+    "APC",
+    "APOL",
+    "ARG",
+    "AV",
+    "AVB",
+    "AVP",
+    "AYE",
+    "BBBY",
+    "BCR",
+    "BHI",
+    "BJS",
+    "BMC",
+    "BMS",
+    "BRCM",
+    "BXLT",
+    "CA",
+    "CAM",
+    "CBE",
+    "CCE",
+    "CELG",
+    "CEPH",
+    "CFC",
+    "CFN",
+    "CMCSK",
+    "COL",
+    "COV",
+    "CPGX",
+    "CSC",
+    "CSRA"
+   ],
+   "interpretation": "Members without price data are mostly companies that were acquired, went bankrupt or were delisted. Their absence biases results upward (survivorship bias), most strongly in early years where coverage is lowest. Treat early-period results as optimistic."
+  },
+  "costs": {
+   "commission_per_share": 0.0,
+   "regulatory_fee_bps": 0.3,
+   "min_half_spread_bps": 1.0,
+   "spread_coef": 12.0,
+   "slippage_vol_coef": 0.05,
+   "stop_slippage_mult": 2.0,
+   "max_participation": 0.01
+  },
+  "execution": "Signals on daily close; entry next open; stop-first when both levels touched in one bar; stop gaps fill at the open."
+ },
+ "gates": [
+  {
+   "name": "enough_trades",
+   "passed": true,
+   "value": 261,
+   "threshold": 100,
+   "explanation": "Enough validation trades for the statistics to mean anything.",
+   "stage": "validation"
+  },
+  {
+   "name": "positive_expectancy",
+   "passed": false,
+   "value": -0.018,
+   "threshold": 0.05,
+   "explanation": "Average net R per trade after all costs on the validation period.",
+   "stage": "validation"
+  },
+  {
+   "name": "expectancy_ci_above_zero",
+   "passed": false,
+   "value": -0.156,
+   "threshold": "> 0",
+   "explanation": "Lower end of the 95% bootstrap confidence interval for expectancy must be above zero.",
+   "stage": "validation"
+  },
+  {
+   "name": "deflated_sharpe",
+   "passed": false,
+   "value": 0.0,
+   "threshold": 0.95,
+   "explanation": "Probability the selection-period Sharpe is real after accounting for every variant ever tried.",
+   "stage": "validation"
+  },
+  {
+   "name": "max_drawdown",
+   "passed": true,
+   "value": 0.078,
+   "threshold": 0.25,
+   "explanation": "Worst peak-to-trough loss of the simulated portfolio during validation.",
+   "stage": "validation"
+  },
+  {
+   "name": "regime_consistency",
+   "passed": true,
+   "value": {
+    "positive_share": 0.5,
+    "worst": -0.125
+   },
+   "threshold": {
+    "positive_share": 0.5,
+    "worst": -0.25
+   },
+   "explanation": "Must make money in most market regimes and not collapse in any one.",
+   "stage": "validation"
+  },
+  {
+   "name": "sector_breadth",
+   "passed": true,
+   "value": 0.556,
+   "threshold": 0.5,
+   "explanation": "Edge must show up across sectors, not just one corner of the market.",
+   "stage": "validation"
+  },
+  {
+   "name": "parameter_stability",
+   "passed": false,
+   "value": {
+    "positive_share": 0.0,
+    "neighbour_ratio": null
+   },
+   "threshold": {
+    "positive_share": 0.6,
+    "neighbour_ratio": 0.5
+   },
+   "explanation": "Nearby parameter settings must work too (a broad plateau, not a fragile spike).",
+   "stage": "validation"
+  },
+  {
+   "name": "beats_random_entries",
+   "passed": false,
+   "value": 0.743,
+   "threshold": "< 0.05",
+   "explanation": "Must beat random entries that use the same stops, targets and holding period.",
+   "stage": "validation"
+  },
+  {
+   "name": "beats_spy_risk_adjusted",
+   "passed": false,
+   "value": {
+    "strategy_sharpe": -0.006,
+    "spy_sharpe": 0.796
+   },
+   "threshold": "strategy > SPY",
+   "explanation": "Risk-adjusted return (Sharpe) must beat simply holding SPY over the same period.",
+   "stage": "validation"
+  },
+  {
+   "name": "holdout_enough_trades",
+   "passed": true,
+   "value": 226,
+   "threshold": 30,
+   "explanation": "Enough trades in the untouched final holdout.",
+   "stage": "holdout"
+  },
+  {
+   "name": "holdout_consistent",
+   "passed": false,
+   "value": {
+    "holdout": 0.079,
+    "validation": -0.018
+   },
+   "threshold": "> 0 and >= 0.5 x validation",
+   "explanation": "Holdout expectancy must be positive and not collapse versus validation.",
+   "stage": "holdout"
+  }
+ ],
+ "holdout": {
+  "window": {
+   "start": "2024-01-01",
+   "end": "2026-12-01"
+  },
+  "trades": {
+   "n_trades": 226,
+   "expectancy_r": 0.07899756494952885,
+   "median_r": 0.0760593494791584,
+   "std_r": 1.0012267881474175,
+   "win_rate": 0.5309734513274337,
+   "profit_factor": 1.217331234041529,
+   "avg_win_r": 0.8333501481041755,
+   "avg_loss_r": -0.7749864914519581,
+   "avg_bars": 7.504424778761062,
+   "hit_target_rate": 0.2079646017699115,
+   "avg_cost_r": 0.08493959416242569,
+   "trade_sharpe": 0.07890077041955602,
+   "exit_reasons": {
+    "time": 119,
+    "stop": 50,
+    "target": 40,
+    "stop_gap": 10,
+    "target_gap": 7
+   }
+  },
+  "bootstrap_expectancy": {
+   "estimate": 0.07899756494952885,
+   "lo": -0.052562577906858074,
+   "hi": 0.21019080533767806,
+   "n": 226
+  },
+  "portfolio": {
+   "start": "2024-01-02",
+   "end": "2026-12-01",
+   "total_return": 0.10085738265421873,
+   "cagr": 0.03353560172216041,
+   "sharpe": 0.6396359076803154,
+   "max_drawdown": 0.054114456723681204,
+   "vol_annual": 0.05407235042896639,
+   "n_trades": 216,
+   "expectancy_r": 0.09551627614617296,
+   "median_r": 0.08300766337525012,
+   "std_r": 1.008348515449406,
+   "win_rate": 0.5370370370370371,
+   "profit_factor": 1.266559528239729,
+   "avg_win_r": 0.8450930686659139,
+   "avg_loss_r": -0.7739928031767265,
+   "avg_bars": 7.49537037037037,
+   "hit_target_rate": 0.21296296296296297,
+   "avg_cost_r": 0.0855138101509824,
+   "trade_sharpe": 0.09472545918670071,
+   "avg_exposure": 0.18398553147134947
+  },
+  "equity_curve": [
+   {
+    "date": "2024-01-02",
+    "equity": 100000.0
+   },
+   {
+    "date": "2024-01-09",
+    "equity": 100000.0
+   },
+   {
+    "date": "2024-01-17",
+    "equity": 99847.77
+   },
+   {
+    "date": "2024-01-24",
+    "equity": 100253.86
+   },
+   {
+    "date": "2024-01-31",
+    "equity": 99873.33
+   },
+   {
+    "date": "2024-02-07",
+    "equity": 100650.16
+   },
+   {
+    "date": "2024-02-14",
+    "equity": 101737.55
+   },
+   {
+    "date": "2024-02-22",
+    "equity": 103118.97
+   },
+   {
+    "date": "2024-02-29",
+    "equity": 102776.38
+   },
+   {
+    "date": "2024-03-07",
+    "equity": 104232.09
+   },
+   {
+    "date": "2024-03-14",
+    "equity": 104027.99
+   },
+   {
+    "date": "2024-03-21",
+    "equity": 104233.87
+   },
+   {
+    "date": "2024-03-28",
+    "equity": 104101.66
+   },
+   {
+    "date": "2024-04-05",
+    "equity": 103984.58
+   },
+   {
+    "date": "2024-04-12",
+    "equity": 103883.74
+   },
+   {
+    "date": "2024-04-19",
+    "equity": 104086.5
+   },
+   {
+    "date": "2024-04-26",
+    "equity": 104506.21
+   },
+   {
+    "date": "2024-05-03",
+    "equity": 104726.29
+   },
+   {
+    "date": "2024-05-10",
+    "equity": 105939.1
+   },
+   {
+    "date": "2024-05-17",
+    "equity": 107766.44
+   },
+   {
+    "date": "2024-05-24",
+    "equity": 107234.58
+   },
+   {
+    "date": "2024-06-03",
+    "equity": 108197.79
+   },
+   {
+    "date": "2024-06-10",
+    "equity": 108332.08
+   },
+   {
+    "date": "2024-06-17",
+    "equity": 108323.13
+   },
+   {
+    "date": "2024-06-25",
+    "equity": 108152.54
+   },
+   {
+    "date": "2024-07-02",
+    "equity": 108305.49
+   },
+   {
+    "date": "2024-07-10",
+    "equity": 108454.71
+   },
+   {
+    "date": "2024-07-17",
+    "equity": 108836.56
+   },
+   {
+    "date": "2024-07-24",
+    "equity": 108528.2
+   },
+   {
+    "date": "2024-07-31",
+    "equity": 108523.66
+   },
+   {
+    "date": "2024-08-07",
+    "equity": 105102.77
+   },
+   {
+    "date": "2024-08-14",
+    "equity": 105222.41
+   },
+   {
+    "date": "2024-08-21",
+    "equity": 105774.48
+   },
+   {
+    "date": "2024-08-28",
+    "equity": 106256.08
+   },
+   {
+    "date": "2024-09-05",
+    "equity": 106256.08
+   },
+   {
+    "date": "2024-09-12",
+    "equity": 106225.6
+   },
+   {
+    "date": "2024-09-19",
+    "equity": 106329.1
+   },
+   {
+    "date": "2024-09-26",
+    "equity": 106426.37
+   },
+   {
+    "date": "2024-10-03",
+    "equity": 107377.05
+   },
+   {
+    "date": "2024-10-10",
+    "equity": 107770.28
+   },
+   {
+    "date": "2024-10-17",
+    "equity": 107988.5
+   },
+   {
+    "date": "2024-10-24",
+    "equity": 107676.34
+   },
+   {
+    "date": "2024-10-31",
+    "equity": 106545.89
+   },
+   {
+    "date": "2024-11-07",
+    "equity": 108932.43
+   },
+   {
+    "date": "2024-11-14",
+    "equity": 108866.04
+   },
+   {
+    "date": "2024-11-21",
+    "equity": 108742.35
+   },
+   {
+    "date": "2024-11-29",
+    "equity": 108772.44
+   },
+   {
+    "date": "2024-12-06",
+    "equity": 108799.2
+   },
+   {
+    "date": "2024-12-13",
+    "equity": 107939.48
+   },
+   {
+    "date": "2024-12-20",
+    "equity": 108239.11
+   },
+   {
+    "date": "2024-12-30",
+    "equity": 108239.11
+   },
+   {
+    "date": "2025-01-07",
+    "equity": 108239.11
+   },
+   {
+    "date": "2025-01-15",
+    "equity": 107668.68
+   },
+   {
+    "date": "2025-01-23",
+    "equity": 108469.33
+   },
+   {
+    "date": "2025-01-30",
+    "equity": 108553.94
+   },
+   {
+    "date": "2025-02-06",
+    "equity": 107641.97
+   },
+   {
+    "date": "2025-02-13",
+    "equity": 108263.37
+   },
+   {
+    "date": "2025-02-21",
+    "equity": 107657.46
+   },
+   {
+    "date": "2025-02-28",
+    "equity": 107224.53
+   },
+   {
+    "date": "2025-03-07",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-03-14",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-03-21",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-03-28",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-04-04",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-04-11",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-04-21",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-04-28",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-05-05",
+    "equity": 107020.59
+   },
+   {
+    "date": "2025-05-12",
+    "equity": 107183.4
+   },
+   {
+    "date": "2025-05-19",
+    "equity": 107696.76
+   },
+   {
+    "date": "2025-05-27",
+    "equity": 106350.08
+   },
+   {
+    "date": "2025-06-03",
+    "equity": 106350.08
+   },
+   {
+    "date": "2025-06-10",
+    "equity": 106129.24
+   },
+   {
+    "date": "2025-06-17",
+    "equity": 106555.16
+   },
+   {
+    "date": "2025-06-25",
+    "equity": 106648.34
+   },
+   {
+    "date": "2025-07-02",
+    "equity": 107369.21
+   },
+   {
+    "date": "2025-07-10",
+    "equity": 106904.72
+   },
+   {
+    "date": "2025-07-17",
+    "equity": 106906.91
+   },
+   {
+    "date": "2025-07-24",
+    "equity": 107018.25
+   },
+   {
+    "date": "2025-07-31",
+    "equity": 106920.04
+   },
+   {
+    "date": "2025-08-07",
+    "equity": 108121.49
+   },
+   {
+    "date": "2025-08-14",
+    "equity": 109588.55
+   },
+   {
+    "date": "2025-08-21",
+    "equity": 109062.39
+   },
+   {
+    "date": "2025-08-28",
+    "equity": 108838.42
+   },
+   {
+    "date": "2025-09-05",
+    "equity": 110433.6
+   },
+   {
+    "date": "2025-09-12",
+    "equity": 110785.59
+   },
+   {
+    "date": "2025-09-19",
+    "equity": 111722.91
+   },
+   {
+    "date": "2025-09-26",
+    "equity": 111755.81
+   },
+   {
+    "date": "2025-10-03",
+    "equity": 111144.97
+   },
+   {
+    "date": "2025-10-10",
+    "equity": 111144.97
+   },
+   {
+    "date": "2025-10-17",
+    "equity": 110883.19
+   },
+   {
+    "date": "2025-10-24",
+    "equity": 111181.39
+   },
+   {
+    "date": "2025-10-31",
+    "equity": 111593.57
+   },
+   {
+    "date": "2025-11-07",
+    "equity": 111769.17
+   },
+   {
+    "date": "2025-11-14",
+    "equity": 110494.74
+   },
+   {
+    "date": "2025-11-21",
+    "equity": 109281.4
+   },
+   {
+    "date": "2025-12-01",
+    "equity": 110120.55
+   },
+   {
+    "date": "2025-12-08",
+    "equity": 109967.11
+   },
+   {
+    "date": "2025-12-15",
+    "equity": 109844.01
+   },
+   {
+    "date": "2025-12-22",
+    "equity": 110101.37
+   },
+   {
+    "date": "2025-12-30",
+    "equity": 110101.37
+   },
+   {
+    "date": "2026-01-07",
+    "equity": 110101.37
+   },
+   {
+    "date": "2026-01-14",
+    "equity": 110101.37
+   },
+   {
+    "date": "2026-01-22",
+    "equity": 109988.61
+   },
+   {
+    "date": "2026-01-29",
+    "equity": 110008.22
+   },
+   {
+    "date": "2026-02-05",
+    "equity": 108405.57
+   },
+   {
+    "date": "2026-02-12",
+    "equity": 108792.86
+   },
+   {
+    "date": "2026-02-20",
+    "equity": 110173.18
+   },
+   {
+    "date": "2026-02-27",
+    "equity": 110329.71
+   },
+   {
+    "date": "2026-03-06",
+    "equity": 110941.36
+   },
+   {
+    "date": "2026-03-13",
+    "equity": 109501.05
+   },
+   {
+    "date": "2026-03-20",
+    "equity": 109501.05
+   },
+   {
+    "date": "2026-03-27",
+    "equity": 109501.05
+   },
+   {
+    "date": "2026-04-06",
+    "equity": 109735.63
+   },
+   {
+    "date": "2026-04-13",
+    "equity": 109944.45
+   },
+   {
+    "date": "2026-04-20",
+    "equity": 109563.18
+   },
+   {
+    "date": "2026-04-27",
+    "equity": 108574.88
+   },
+   {
+    "date": "2026-05-04",
+    "equity": 108358.83
+   },
+   {
+    "date": "2026-05-11",
+    "equity": 108905.63
+   },
+   {
+    "date": "2026-05-18",
+    "equity": 108010.98
+   },
+   {
+    "date": "2026-05-26",
+    "equity": 107435.7
+   },
+   {
+    "date": "2026-06-02",
+    "equity": 107589.99
+   },
+   {
+    "date": "2026-06-09",
+    "equity": 108485.68
+   },
+   {
+    "date": "2026-06-16",
+    "equity": 108343.5
+   },
+   {
+    "date": "2026-06-24",
+    "equity": 106826.48
+   },
+   {
+    "date": "2026-07-01",
+    "equity": 106820.62
+   },
+   {
+    "date": "2026-07-09",
+    "equity": 106850.55
+   },
+   {
+    "date": "2026-07-16",
+    "equity": 107151.16
+   },
+   {
+    "date": "2026-07-23",
+    "equity": 107057.89
+   },
+   {
+    "date": "2026-07-30",
+    "equity": 107644.85
+   },
+   {
+    "date": "2026-08-06",
+    "equity": 108568.64
+   },
+   {
+    "date": "2026-08-13",
+    "equity": 109865.71
+   },
+   {
+    "date": "2026-08-20",
+    "equity": 108054.7
+   },
+   {
+    "date": "2026-08-27",
+    "equity": 109371.58
+   },
+   {
+    "date": "2026-09-03",
+    "equity": 110140.88
+   },
+   {
+    "date": "2026-09-11",
+    "equity": 110147.8
+   },
+   {
+    "date": "2026-09-18",
+    "equity": 110266.5
+   },
+   {
+    "date": "2026-09-25",
+    "equity": 110258.99
+   },
+   {
+    "date": "2026-10-02",
+    "equity": 110297.83
+   },
+   {
+    "date": "2026-10-09",
+    "equity": 111491.28
+   },
+   {
+    "date": "2026-10-16",
+    "equity": 110059.73
+   },
+   {
+    "date": "2026-10-23",
+    "equity": 111084.84
+   },
+   {
+    "date": "2026-10-30",
+    "equity": 110921.51
+   },
+   {
+    "date": "2026-11-06",
+    "equity": 109239.13
+   },
+   {
+    "date": "2026-11-13",
+    "equity": 110324.98
+   },
+   {
+    "date": "2026-11-20",
+    "equity": 110085.74
+   },
+   {
+    "date": "2026-11-30",
+    "equity": 110085.74
+   },
+   {
+    "date": "2026-12-01",
+    "equity": 110085.74
+   }
+  ],
+  "spy": {
+   "start": "2024-01-02",
+   "end": "2026-12-01",
+   "total_return": 0.6148001402945387,
+   "cagr": 0.17880787890566197,
+   "sharpe": 1.1068983008752897,
+   "max_drawdown": 0.1875522908467664,
+   "vol_annual": 0.16091809845708852
+  },
+  "by_year": {
+   "2024": {
+    "n": 87,
+    "expectancy_r": 0.13880177058062304,
+    "total_r": 12.075754040514205
+   },
+   "2025": {
+    "n": 66,
+    "expectancy_r": 0.10554252311365617,
+    "total_r": 6.965806525501307
+   },
+   "2026": {
+    "n": 73,
+    "expectancy_r": -0.016275491608520452,
+    "total_r": -1.188110887421993
+   }
+  }
+ },
+ "holdout_family_evaluations": 1,
+ "holdout_status": "informational only: strategy already failed validation gates",
+ "status": "REJECTED",
+ "verdict": "REJECTED. Validation expectancy -0.018R per trade after costs. Failed: positive expectancy, expectancy ci above zero, deflated sharpe, parameter stability, beats random entries, beats spy risk adjusted, holdout consistent."
+}

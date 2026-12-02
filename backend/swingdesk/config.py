@@ -261,7 +261,12 @@ def _deep_merge(base: dict, override: dict) -> dict:
     return out
 
 
-def load_raw(default_path: Path = DEFAULT_CONFIG, user_path: Path | None = USER_CONFIG) -> dict:
+_USE_DEFAULT = object()
+
+
+def load_raw(default_path: Path = DEFAULT_CONFIG, user_path=_USE_DEFAULT) -> dict:
+    if user_path is _USE_DEFAULT:
+        user_path = USER_CONFIG
     with open(default_path) as f:
         raw = yaml.safe_load(f) or {}
     if user_path is not None and Path(user_path).exists():
@@ -280,8 +285,9 @@ def get_settings(reload: bool = False) -> Settings:
     return _cached
 
 
-def save_user_overrides(patch: dict[str, Any], user_path: Path = USER_CONFIG) -> Settings:
+def save_user_overrides(patch: dict[str, Any], user_path: Path | None = None) -> Settings:
     """Validate a patch against the full config, then persist it. Raises on invalid values."""
+    user_path = user_path or USER_CONFIG
     current_user: dict = {}
     if user_path.exists():
         with open(user_path) as f:
