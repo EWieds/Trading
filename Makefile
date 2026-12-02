@@ -43,7 +43,7 @@ dev:
 	( $(BIN)/swingdesk serve --port $(PORT) & ) ; cd frontend && npx vite
 
 test: $(BIN)/swingdesk
-	cd backend && ../$(BIN)/python -m pytest -q
+	cd backend && ../$(BIN)/python -m pytest
 
 data: $(BIN)/swingdesk
 	$(BIN)/swingdesk data --refresh
