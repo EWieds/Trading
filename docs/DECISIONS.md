@@ -89,3 +89,11 @@ ambiguous, the safer option was chosen.
 |---|---|---|
 | D46 | **The FastAPI server serves the built SPA, so `make run` is a single process on port 8000.** | One command, as the brief asks. `make dev` gives hot reload. |
 | D47 | **Always-visible sticky mode banner with the kill switch; jargon tooltips from a server-side glossary (hover, focus or tap).** | As specified, and usable on mobile. |
+
+## Findings that shaped decisions after the real run
+
+| # | Decision | Why |
+|---|---|---|
+| D48 | **Kept the specified EV gate `p·R − (1−p) − costs` unchanged**, even though only ~11% of trades hit their target first and most end by time exit (often slightly positive), which makes the gate very strict. | Changing a gate after seeing results would be tuning on outcomes. The strict formula errs toward *not* trading. A three-outcome EV is listed as a future, separately validated option. |
+| D49 | **Confidence model not used (fallback to strategy base rates)** although its Brier skill is positive out of sample and on the holdout. | The predefined rule (D32) requires it to also improve trade selection, which it did not (35 approved trades at −0.29R). |
+| D50 | **The research outputs (reports/*.json, *.md) are committed; raw data, trade parquet files and databases are not.** | Report cards are the deliverable and are small. Data is reproducible with `make research`. |
