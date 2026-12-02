@@ -1,0 +1,111 @@
+"""Lookahead prevention: signals/features at bar t must not change when future bars are removed
+or altered, and trades must enter strictly after the signal bar."""
+import numpy as np
+import pandas as pd
+import pytest
+
+from swingdesk.backtest.costs import CostModel
+from swingdesk.backtest.engine import simulate_symbol
+from swingdesk.data.providers import synthetic_bars
+from swingdesk.features.indicators import base_features, market_features
+from swingdesk.strategies import REGISTRY
+
+
+@pytest.fixture(scope="module")
+def bars():
+    df = synthetic_bars("LOOK", "2010-01-01", "2016-12-31", seed=42)
+    df["volume"] *= 50
+    return df
+
+
+def test_features_are_causal(bars):
+    full = base_features(bars)
+    cut = 900
+    part = base_features(bars.iloc[:cut])
+    a = full.iloc[:cut]
+    pd.testing.assert_frame_equal(a, part, check_exact=False, rtol=1e-9, atol=1e-12)
+
+
+def test_features_ignore_future_shocks(bars):
+    shocked = bars.copy()
+    shocked.iloc[1000:, :4] *= 3.0  # wild future prices
+    a = base_features(bars).iloc[:1000]
+    b = base_features(shocked).iloc[:1000]
+    pd.testing.assert_frame_equal(a, b, check_exact=False, rtol=1e-9, atol=1e-12)
+
+
+def test_market_features_causal(bars):
+    a = market_features(bars).iloc[:800]
+    b = market_features(bars.iloc[:800])
+    pd.testing.assert_frame_equal(a, b, check_exact=False, rtol=1e-9, atol=1e-12)
+
+
+@pytest.mark.parametrize("name", sorted(REGISTRY))
+def test_strategy_signals_causal(bars, name):
+    strat = REGISTRY[name]()
+    rank = pd.Series(np.linspace(0, 1, len(bars)), index=bars.index)  # fake cross-sectional rank
+    ctx = {"rs_rank": rank}
+    full = strat.signals(bars, base_features(bars), ctx)
+    for cut in (700, 1100, 1500):
+        part_df = bars.iloc[:cut]
+        part = strat.signals(part_df, base_features(part_df), {"rs_rank": rank.iloc[:cut]})
+        expected = full[full.index < bars.index[cut]]
+        pd.testing.assert_frame_equal(expected, part, check_exact=False, rtol=1e-9, check_freq=False)
+
+
+@pytest.mark.parametrize("name", sorted(REGISTRY))
+def test_entries_strictly_after_signal(bars, name):
+    strat = REGISTRY[name]()
+    f = base_features(bars)
+    sig = strat.signals(bars, f, {"rs_rank": pd.Series(0.95, index=bars.index)})
+    res = simulate_symbol("LOOK", bars, sig, CostModel(), f["dollar_vol20"], f["vol20"])
+    t = res.trades
+    if len(t):
+        assert (t["entry_date"] > t["signal_date"]).all()
+        assert (t["exit_date"] >= t["entry_date"]).all()
+        # entry price is the next bar's open (+costs), never the signal bar's close
+        nxt_open = bars["open"].reindex(t["entry_date"]).to_numpy()
+        np.testing.assert_allclose(t["entry_raw"].to_numpy(), nxt_open)
+
+
+def test_engine_gap_through_stop_fills_at_open():
+    idx = pd.bdate_range("2020-01-01", periods=6)
+    df = pd.DataFrame({"open": [100, 100, 100, 90, 90, 90], "high": [101, 101, 101, 91, 91, 91],
+                       "low": [99, 99, 99, 89, 89, 89], "close": [100, 100, 100, 90, 90, 90],
+                       "volume": [1e7] * 6}, index=idx)
+    sig = pd.DataFrame({"entry_ref": [100.0], "stop": [95.0], "target": [110.0], "max_hold": [5], "r_multiple": [2.0],
+                        "stop_atr": [2.0], "why": ["x"], "strategy": ["t"]}, index=[idx[1]])
+    dv = pd.Series(1e9, index=idx)
+    vol = pd.Series(0.0, index=idx)
+    t = simulate_symbol("X", df, sig, CostModel(min_half_spread_bps=0, spread_coef=0, slippage_vol_coef=0,
+                                                regulatory_fee_bps=0), dv, vol).trades
+    assert len(t) == 1
+    row = t.iloc[0]
+    assert row["exit_reason"] == "stop_gap"
+    assert row["exit_raw"] == 90  # filled at the gap open, worse than the stop
+    assert row["r_gross"] == pytest.approx(-2.0)
+
+
+def test_engine_stop_first_when_both_touched():
+    idx = pd.bdate_range("2020-01-01", periods=4)
+    df = pd.DataFrame({"open": [100, 100, 100, 100], "high": [101, 101, 120, 101], "low": [99, 99, 80, 99],
+                       "close": [100] * 4, "volume": [1e7] * 4}, index=idx)
+    sig = pd.DataFrame({"entry_ref": [100.0], "stop": [95.0], "target": [110.0], "max_hold": [3], "r_multiple": [2.0],
+                        "stop_atr": [2.0], "why": ["x"], "strategy": ["t"]}, index=[idx[0]])
+    z = pd.Series(0.0, index=idx)
+    t = simulate_symbol("X", df, sig, CostModel(), pd.Series(1e9, index=idx), z).trades
+    assert t.iloc[0]["exit_reason"] == "stop"
+
+
+def test_engine_costs_reduce_r():
+    idx = pd.bdate_range("2020-01-01", periods=5)
+    df = pd.DataFrame({"open": [100] * 5, "high": [100, 100, 111, 100, 100], "low": [99] * 5,
+                       "close": [100] * 5, "volume": [1e6] * 5}, index=idx)
+    sig = pd.DataFrame({"entry_ref": [100.0], "stop": [95.0], "target": [110.0], "max_hold": [3], "r_multiple": [2.0],
+                        "stop_atr": [2.0], "why": ["x"], "strategy": ["t"]}, index=[idx[0]])
+    t = simulate_symbol("X", df, sig, CostModel(), pd.Series(5e7, index=idx), pd.Series(0.02, index=idx)).trades
+    r = t.iloc[0]
+    assert r["exit_reason"] == "target"
+    assert r["r_gross"] == pytest.approx(2.0)
+    assert r["r_net"] < r["r_gross"]
+    assert r["cost_r"] > 0

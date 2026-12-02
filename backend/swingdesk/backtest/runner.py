@@ -85,7 +85,14 @@ class Dataset:
         return mem & hist & liq
 
 
-def load_dataset(settings: Settings, refresh: bool = False, symbols: list[str] | None = None) -> Dataset:
+def load_dataset(settings: Settings, refresh: bool = False, symbols: list[str] | None = None,
+                 cutoff: str | pd.Timestamp | None = None) -> Dataset:
+    """Load cached bars. Pass `cutoff` (research) to drop every bar at/after it at load time."""
+    ds = _load_full(settings, refresh, symbols)
+    return ds.view(cutoff) if cutoff is not None else ds.prepare()
+
+
+def _load_full(settings: Settings, refresh: bool = False, symbols: list[str] | None = None) -> Dataset:
     univ = build_sp500_pit(settings.data.start)
     md = MarketData(settings.data.provider)
     syms = symbols or univ.all_symbols
@@ -99,9 +106,8 @@ def load_dataset(settings: Settings, refresh: bool = False, symbols: list[str] |
     vix = bench.get(settings.data.vix_symbol)
     # align every symbol to the benchmark calendar (drop off-calendar prints)
     bars = {s: df[df.index.isin(spy.index)] for s, df in bars.items()}
-    ds = Dataset(bars, univ, spy, vix, settings.universe.min_price, settings.universe.min_dollar_volume,
-                 settings.data.min_history_bars)
-    return ds.prepare()
+    return Dataset(bars, univ, spy, vix, settings.universe.min_price, settings.universe.min_dollar_volume,
+                   settings.data.min_history_bars)
 
 
 # --------------------------------------------------------------------------- parallel evaluation
