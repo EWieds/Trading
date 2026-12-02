@@ -17,6 +17,14 @@ def _isolated_home(tmp_path, monkeypatch):
         if k.startswith(("ALPACA_", "TELEGRAM_", "SMTP_")) or k == "SWINGDESK_PROXY_CREDENTIALS":
             monkeypatch.delenv(k, raising=False)
     from swingdesk import config, db
+    from swingdesk.data import providers
+
+    def _no_network(*a, **k):
+        raise RuntimeError("market-data network access is disabled in tests")
+
+    monkeypatch.setattr(providers.YFinanceProvider, "daily_bars", _no_network)
+    monkeypatch.setattr(providers.YFinanceProvider, "earnings_dates", lambda self, s: [])
+    monkeypatch.setattr(providers.AlpacaDataProvider, "daily_bars", _no_network)
     monkeypatch.setattr(config, "USER_CONFIG", tmp_path / "user.yaml")
     config.get_settings(reload=True)
     db.reset_engines()

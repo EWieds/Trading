@@ -470,7 +470,12 @@ class TradingService:
         if not todo:
             return
         try:
-            ds = ds or self.dataset()
+            if ds is None:
+                if self._dataset_loader:
+                    ds = self._dataset_loader()
+                else:  # cache only: reconciliation must never trigger a bulk download
+                    from ..backtest.runner import load_dataset
+                    ds = load_dataset(self.s, symbols=sorted({t[2] for t in todo}), allow_download=False)
         except Exception:
             return
         for tid, sid, sym in todo:

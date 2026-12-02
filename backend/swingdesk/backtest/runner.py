@@ -103,22 +103,30 @@ class Dataset:
 
 
 def load_dataset(settings: Settings, refresh: bool = False, symbols: list[str] | None = None,
-                 cutoff: str | pd.Timestamp | None = None) -> Dataset:
-    """Load cached bars. Pass `cutoff` (research) to drop every bar at/after it at load time."""
-    ds = _load_full(settings, refresh, symbols)
+                 cutoff: str | pd.Timestamp | None = None, allow_download: bool = True) -> Dataset:
+    """Load cached bars. Pass `cutoff` (research) to drop every bar at/after it at load time.
+    With allow_download=False only the local cache is used (never hits the network)."""
+    ds = _load_full(settings, refresh, symbols, allow_download)
     return ds.view(cutoff) if cutoff is not None else ds.prepare()
 
 
-def _load_full(settings: Settings, refresh: bool = False, symbols: list[str] | None = None) -> Dataset:
+def _load_full(settings: Settings, refresh: bool = False, symbols: list[str] | None = None,
+               allow_download: bool = True) -> Dataset:
     univ = build_sp500_pit(settings.data.start)
     md = MarketData(settings.data.provider)
     syms = symbols or univ.all_symbols
     if settings.universe.max_symbols:
         syms = syms[: settings.universe.max_symbols]
-    bench = md.fetch([settings.data.benchmark, settings.data.vix_symbol], settings.data.start, refresh=refresh)
-    bars = md.fetch(syms, settings.data.start, refresh=refresh) if refresh else md.load_cached(syms)
-    if not bars:
-        bars = md.fetch(syms, settings.data.start)
+    bsyms = [settings.data.benchmark, settings.data.vix_symbol]
+    if allow_download:
+        bench = md.fetch(bsyms, settings.data.start, refresh=refresh)
+        bars = md.fetch(syms, settings.data.start, refresh=refresh) if refresh else md.load_cached(syms)
+        if not bars:
+            bars = md.fetch(syms, settings.data.start)
+    else:
+        bench, bars = md.load_cached(bsyms), md.load_cached(syms)
+    if settings.data.benchmark not in bench:
+        raise RuntimeError(f"no {settings.data.benchmark} data available (run `swingdesk data`)")
     spy = bench[settings.data.benchmark]
     vix = bench.get(settings.data.vix_symbol)
     # align every symbol to the benchmark calendar (drop off-calendar prints)
