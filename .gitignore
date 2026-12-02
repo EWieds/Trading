@@ -1,0 +1,28 @@
+# secrets
+.env
+*.env
+!.env.example
+config/user.yaml
+
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# data / runtime state
+var/
+*.db
+*.db-journal
+*.parquet
+logs/
+
+# node
+node_modules/
+frontend/dist/
+
+# os
+.DS_Store
