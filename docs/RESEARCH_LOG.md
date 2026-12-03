@@ -75,6 +75,41 @@ ratio plus leverage makes random entries profitable.
 
 ---
 
-## Round 2 outcomes
+## Round 2 outcomes (run 2026-12-03)
 
-_(appended after the run)_
+**All 5 rejected.** 128 configurations have now been tried in total.
+
+| ID | Strategy | Train | Validation 2019–2023 | Holdout 2024–2026 | Failed gates |
+|---|---|---|---|---|---|
+| H1 | Momentum 12-1 (top 50, inv-vol, market filter) | alpha +7.0%/yr, t 2.51 | CAGR 0.5%, Sharpe 0.11, alpha −4.6% | CAGR 12.1%, Sharpe 0.66 | 7 incl. alpha, SPY, random, holdout |
+| H2 | Value + quality (top 50, filter) | alpha +1.3%, t 0.47 | CAGR 8.5%, Sharpe 0.56, alpha +0.8% (t 0.13); beats random p = 0.01 | CAGR 16.4%, Sharpe 1.11, alpha +10.3% (t 1.42) | alpha, SPY, equal-weight, DSR, years |
+| H3 | Value + quality + momentum (top 50, filter) | alpha +2.9%, t 1.30 | CAGR 5.3%, Sharpe 0.44 | CAGR 15.9%, Sharpe 1.21 | 6 |
+| H4 | Earnings drift (surprise ≥ 5%, reaction ≥ 0, hold 40) | — | **+0.108R/trade, CI [+0.04, +0.18], 2,786 trades** | **+0.112R/trade, 1,548 trades** | DSR, random entries (+0.143R, p 0.92), SPY Sharpe |
+| H5 | ML ranker v2 (top 20, filter) | alpha −2.3% | CAGR 8.3%, alpha +0.5% | CAGR 8.0%, alpha −6.4% | 8 |
+
+Benchmarks: SPY 15.6%/yr, Sharpe 0.80 (validation); 17.7%, Sharpe 1.09 (holdout). Equal-weight universe 12.1% / 13.8%.
+
+Observations:
+* The market filter (cash below SPY's 200-day average) won train selection in every portfolio family and then cut returns
+  in 2019–2023 (the V-shaped 2020 rebound). Momentum's train alpha (t 2.5) vanished out of sample: overfitting to an era.
+* ML v2 (more features, excess-return label) did worse than v1. Complexity is not an edge by itself.
+* Earnings drift is the most stable result in two rounds: similar expectancy in walk-forward, validation and holdout,
+  positive in every regime and at every grid point. It still loses to random long entries held as long.
+
+## Round 3 (pre-registered 2026-12-03, after seeing round 2; disclosed as post-hoc)
+
+**Iteration rule applied.** Among portfolio families the best validation alpha t-stat is value + quality (0.13, not
+significant). Earnings drift is the only family with a significantly positive validation expectancy, so it is the
+iteration target.
+
+**R3-1 (analysis, no new configuration).** *Concern:* the R-based comparison may be biased against event entries.
+Stops are ATR-based, ATR is inflated right after an earnings reaction, so the same % move is fewer R than for a random
+entry. *Test:* for the fixed chosen config, measure each trade's % return **minus SPY's % return over the identical
+entry→exit window**, versus random entries (same universe, period, exits; 100 runs), on train + validation only. The
+holdout is not touched; the guard would refuse a second evaluation of this config. *Decision rule, fixed now:* if
+earnings drift's mean excess return beats ≥ 95% of random runs, it becomes a **paper-trading candidate**. Paper only:
+its status stays REJECTED under the round-2 gates, which are not changed after the fact.
+
+**R3-2 (platform).** Add a `PAPER_CANDIDATE` status so a rejected-but-promising strategy can be forward-tested in PAPER
+mode only. It is never alerted as a trade in ALERTS_ONLY and never allowed in LIVE. Forward paper results are the only
+genuinely new out-of-sample evidence available.

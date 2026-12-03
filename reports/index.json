@@ -1,6 +1,6 @@
 {
- "run_id": "20261202-043911-5a830e",
- "generated": "2026-12-02 04:43",
+ "run_id": "20261203-001202-4aff00",
+ "generated": "2026-12-03 00:12",
  "strategies": [
   {
    "strategy": "trend_breakout",
@@ -758,14 +758,133 @@
     "beats_spy_risk_adjusted"
    ],
    "verdict": "REJECTED. Validation expectancy +0.042R per trade after costs. Failed: positive expectancy, deflated sharpe, max drawdown, beats random entries, beats spy risk adjusted."
+  },
+  {
+   "strategy": "momentum_12_1",
+   "status": "REJECTED",
+   "failed_gates": [
+    "alpha_significant",
+    "beats_spy_sharpe",
+    "beats_equal_weight",
+    "beats_random_portfolios",
+    "deflated_sharpe",
+    "year_consistency",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation: CAGR 0.5%, Sharpe 0.11 (SPY 0.80), alpha -4.6%/yr (t=-1.28). Failed: alpha significant, beats spy sharpe, beats equal weight, beats random portfolios, deflated sharpe, year consistency, holdout consistent.",
+   "kind": "portfolio"
+  },
+  {
+   "strategy": "value_quality",
+   "status": "REJECTED",
+   "failed_gates": [
+    "alpha_significant",
+    "beats_spy_sharpe",
+    "beats_equal_weight",
+    "deflated_sharpe",
+    "year_consistency"
+   ],
+   "verdict": "REJECTED. Validation: CAGR 8.5%, Sharpe 0.56 (SPY 0.80), alpha +0.8%/yr (t=0.13). Failed: alpha significant, beats spy sharpe, beats equal weight, deflated sharpe, year consistency.",
+   "kind": "portfolio"
+  },
+  {
+   "strategy": "value_quality_momentum",
+   "status": "REJECTED",
+   "failed_gates": [
+    "alpha_significant",
+    "beats_spy_sharpe",
+    "beats_equal_weight",
+    "beats_random_portfolios",
+    "deflated_sharpe",
+    "year_consistency"
+   ],
+   "verdict": "REJECTED. Validation: CAGR 5.3%, Sharpe 0.44 (SPY 0.80), alpha -0.9%/yr (t=-0.18). Failed: alpha significant, beats spy sharpe, beats equal weight, beats random portfolios, deflated sharpe, year consistency.",
+   "kind": "portfolio"
+  },
+  {
+   "strategy": "ml_ranker_v2",
+   "status": "REJECTED",
+   "failed_gates": [
+    "alpha_significant",
+    "beats_spy_sharpe",
+    "beats_equal_weight",
+    "beats_random_portfolios",
+    "deflated_sharpe",
+    "year_consistency",
+    "parameter_stability",
+    "holdout_consistent"
+   ],
+   "verdict": "REJECTED. Validation: CAGR 8.3%, Sharpe 0.50 (SPY 0.80), alpha +0.5%/yr (t=0.07). Failed: alpha significant, beats spy sharpe, beats equal weight, beats random portfolios, deflated sharpe, year consistency, parameter stability, holdout consistent.",
+   "kind": "portfolio"
+  },
+  {
+   "strategy": "earnings_drift",
+   "title": "Post-earnings-announcement drift",
+   "status": "REJECTED",
+   "params": {
+    "min_surprise": 0.05,
+    "min_reaction": 0.0,
+    "max_hold": 40,
+    "stop_atr": 3.0,
+    "target_r": 4.0
+   },
+   "validation": {
+    "n_trades": 2786,
+    "expectancy_r": 0.10769584977458098,
+    "median_r": -0.09866303941148304,
+    "std_r": 1.2378279326639627,
+    "win_rate": 0.4784637473079684,
+    "profit_factor": 1.236903356151107,
+    "avg_win_r": 1.1752073113923633,
+    "avg_loss_r": -0.8716522426799985,
+    "avg_bars": 30.868987796123474,
+    "hit_target_rate": 0.008614501076812634,
+    "avg_cost_r": 0.03403411523634589,
+    "trade_sharpe": 0.08700389362098644,
+    "exit_reasons": {
+     "time": 1609,
+     "stop": 939,
+     "stop_gap": 161,
+     "end_of_data": 53,
+     "target": 22,
+     "target_gap": 2
+    }
+   },
+   "holdout": {
+    "n_trades": 1548,
+    "expectancy_r": 0.11167666503853473,
+    "median_r": -0.018190452582708794,
+    "std_r": 1.1956327238909574,
+    "win_rate": 0.4935400516795866,
+    "profit_factor": 1.258522601756963,
+    "avg_win_r": 1.101545740577774,
+    "avg_loss_r": -0.8529406483696016,
+    "avg_bars": 31.61692506459948,
+    "hit_target_rate": 0.014857881136950904,
+    "avg_cost_r": 0.03558539726894562,
+    "trade_sharpe": 0.09340382109574956,
+    "exit_reasons": {
+     "time": 957,
+     "stop": 498,
+     "stop_gap": 70,
+     "target": 21,
+     "target_gap": 2
+    }
+   },
+   "failed_gates": [
+    "deflated_sharpe",
+    "beats_random_entries",
+    "beats_spy_risk_adjusted"
+   ],
+   "verdict": "REJECTED. Validation expectancy +0.108R per trade after costs. Failed: deflated sharpe, beats random entries, beats spy risk adjusted."
   }
  ],
- "n_trials_total": 100,
+ "n_trials_total": 128,
  "coverage": {
   "mean": 0.7758,
   "min": 0.6145
  },
- "seconds": 1554.2,
+ "seconds": 126.0,
  "accepted": [],
  "headline": "No strategy passed every gate. The platform will not approve trades from any strategy."
 }
