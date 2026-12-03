@@ -284,5 +284,38 @@ class MLRanker(Strategy):
         return frame(df, sig, stop, target, p["max_hold"], why)
 
 
+@register
+class EarningsDrift(Strategy):
+    name = "earnings_drift"
+    title = "Post-earnings-announcement drift"
+    family = "event"
+    description = ("After a clear EPS beat that the market also rewarded on the reaction day, buy the next open and hold "
+                   "for weeks: prices tend to keep drifting in the direction of the surprise (Bernard & Thomas 1989).")
+    param_grid = {"min_surprise": [0.05, 0.10], "min_reaction": [0.0, 0.02], "max_hold": [20, 40]}
+    default_params = {"min_surprise": 0.05, "min_reaction": 0.0, "max_hold": 20, "stop_atr": 3.0, "target_r": 4.0}
+    needs_earnings = True
+
+    def setups(self, df, f, ctx):
+        p = self.params
+        c = df["close"]
+        ev = ctx.get("earnings")
+        m = ctx.get("market_close")
+        none = pd.Series(False, index=df.index)
+        if ev is None or len(ev) == 0 or m is None:
+            return frame(df, none, c * np.nan, c * np.nan, p["max_hold"], "")
+        surprise = pd.Series(np.nan, index=df.index)
+        idx = ev["reaction_date"][ev["reaction_date"].isin(df.index)]
+        surprise.loc[idx.to_numpy()] = ev.set_index("reaction_date").loc[idx, "surprise"].to_numpy()
+        stock_ret = c.pct_change()
+        mkt_ret = m.reindex(df.index).pct_change()
+        reaction = stock_ret - mkt_ret
+        sig = (surprise >= p["min_surprise"]) & (reaction >= p["min_reaction"]) & (c >= 5)
+        stop, target = atr_stop_target(c, f["atr14"], p["stop_atr"], p["target_r"])
+        why = ("EPS beat estimates by " + (surprise * 100).round(1).astype(str) + "%; stock beat SPY by "
+               + (reaction * 100).round(1).astype(str) + "% on the reaction day")
+        return frame(df, sig, stop, target, p["max_hold"], why)
+
+
 ALL_STRATEGIES = [TrendBreakout, PullbackUptrend, BollingerReversion, ZScoreReversion, MomentumRS,
-                  VolumeBreakout, GapAndGo, GapFill, ShortTermReversal, MarketOversold, NR7Breakout, MLRanker]
+                  VolumeBreakout, GapAndGo, GapFill, ShortTermReversal, MarketOversold, NR7Breakout, MLRanker,
+                  EarningsDrift]

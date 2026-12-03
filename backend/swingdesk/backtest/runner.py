@@ -157,6 +157,8 @@ def _random_signals(sym: str, df: pd.DataFrame, f: pd.DataFrame, elig: pd.Series
 
 
 def _symbol_job(args: tuple[str, list[StrategySpec], bool]) -> list[tuple[str, pd.DataFrame, int, int]]:
+    from ..strategies import REGISTRY
+
     sym, specs, with_features = args
     ds, costs = _DS, _COSTS
     df = ds.bars[sym]
@@ -169,7 +171,11 @@ def _symbol_job(args: tuple[str, list[StrategySpec], bool]) -> list[tuple[str, p
     def col(panel):
         return panel[sym] if panel is not None and sym in panel else None
 
-    ctx = {"rs_rank": col(ds.rs_rank), "rev_rank": col(ds.rev_rank), "ml_rank": col(ds.ml_rank), "market": ds.market}
+    ctx = {"rs_rank": col(ds.rs_rank), "rev_rank": col(ds.rev_rank), "ml_rank": col(ds.ml_rank), "market": ds.market,
+           "market_close": ds.spy["close"]}
+    if any(sp.name in REGISTRY and REGISTRY[sp.name].needs_earnings for sp in specs):
+        from ..data.earnings import load_events
+        ctx["earnings"] = load_events(sym, ds.calendar)
     out = []
     for spec in specs:
         if spec.name == "random":

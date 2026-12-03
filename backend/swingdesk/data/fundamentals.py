@@ -94,6 +94,48 @@ def fetch_frames(first_year: int = 2009, refresh: bool = False) -> int:
     return n
 
 
+def split_dir():
+    d = swingdesk_home() / "cache" / "splits"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def fetch_split_info(symbols: list[str], start: str = "2004-01-01", refresh: bool = False) -> int:
+    """Split-adjusted (NOT dividend-adjusted) closes + split events, needed for correct market caps."""
+    import yfinance as yf
+
+    from .providers import yahoo_symbol
+    todo = [s for s in symbols if refresh or not (split_dir() / f"{s}.parquet").exists()]
+    n = 0
+    for i in range(0, len(todo), 50):
+        chunk = todo[i:i + 50]
+        ys = {yahoo_symbol(s): s for s in chunk}
+        raw = yf.download(list(ys), start=start, auto_adjust=False, actions=True, progress=False, group_by="ticker",
+                          threads=True)
+        for y, sym in ys.items():
+            try:
+                sub = raw[y] if isinstance(raw.columns, pd.MultiIndex) else raw
+            except KeyError:
+                continue
+            sub = sub.dropna(subset=["Close"])
+            if sub.empty:
+                continue
+            idx = pd.to_datetime(sub.index)
+            idx = idx.tz_localize(None) if idx.tz is not None else idx
+            out = pd.DataFrame({"close_split_adj": sub["Close"].to_numpy(dtype=float),
+                                "split": sub.get("Stock Splits", pd.Series(0, index=sub.index)).fillna(0).to_numpy(dtype=float)},
+                               index=idx.normalize())
+            out.to_parquet(split_dir() / f"{sym}.parquet")
+            n += 1
+        time.sleep(1)
+    return n
+
+
+def _split_info(sym: str) -> pd.DataFrame | None:
+    p = split_dir() / f"{sym}.parquet"
+    return pd.read_parquet(p) if p.exists() else None
+
+
 def cik_map() -> dict[str, int]:
     from .universe import REF
     out: dict[str, int] = {}
@@ -140,28 +182,41 @@ def fundamentals_panel(symbols: list[str], calendar: pd.DatetimeIndex) -> dict[s
             cols[key] = _series("annual", key, cik, LAG_DAYS["annual"])
         cols["equity"] = _series("instant", "equity", cik, LAG_DAYS["instant"])
         cols["assets"] = _series("instant", "assets", cik, LAG_DAYS["instant"])
-        cols["shares"] = _series("instant", "shares", cik, LAG_DAYS["shares"])
+        cols.pop("eps_diluted", None)
+        si = _split_info(sym)
+        if si is None:
+            continue
+        # shares on TODAY's split basis: reported count x product of all splits after its as-of date
+        sh = _frames("instant", "shares")
+        sh = sh[sh["cik"] == cik]
+        if len(sh):
+            ends = pd.to_datetime(sh["end"])
+            spl = si["split"][si["split"] > 0]
+            factor = np.array([float(np.prod(spl[spl.index > e].to_numpy())) if len(spl) else 1.0 for e in ends])
+            avail = ends + pd.Timedelta(days=LAG_DAYS["shares"])
+            shs = pd.Series(sh["val"].to_numpy(dtype=float) * factor, index=avail).sort_index()
+            cols["shares_today_basis"] = shs[~shs.index.duplicated(keep="last")]
+        else:
+            cols["shares_today_basis"] = pd.Series(dtype=float)
         if all(len(v) == 0 for v in cols.values()):
             continue
         df = pd.DataFrame({k: v.reindex(calendar.union(v.index)).ffill().reindex(calendar) for k, v in cols.items()})
         df["revenue"] = df["revenue"].fillna(df.pop("revenue2"))
+        # market cap = split-adjusted (not dividend-adjusted) close x shares on today's split basis
+        df["mcap"] = si["close_split_adj"].reindex(calendar) * df["shares_today_basis"]
         out[sym] = df
     return out
 
 
-def value_quality_scores(fund: dict[str, pd.DataFrame], closes: dict[str, pd.Series]) -> dict[str, pd.DataFrame]:
-    """Raw factor values per symbol per day: earnings yield, book-to-market, profitability, ROE."""
+def value_quality_scores(fund: dict[str, pd.DataFrame], closes: dict[str, pd.Series] | None = None) -> dict[str, pd.DataFrame]:
+    """Raw factor values per symbol per day: earnings yield, book-to-market, profitability, ROE.
+    Valuation ratios use net income / equity over a split-consistent market cap (never EPS over
+    adjusted prices, whose basis changes with later splits and dividends)."""
     out = {}
     for sym, f in fund.items():
-        c = closes.get(sym)
-        if c is None:
-            continue
-        c = c.reindex(f.index)
-        mcap = c * f["shares"]
+        mcap = f["mcap"].where(f["mcap"] > 0)
         g = pd.DataFrame(index=f.index)
-        g["earnings_yield"] = f["eps_diluted"] / c
-        ey_alt = f["net_income"] / mcap
-        g["earnings_yield"] = g["earnings_yield"].fillna(ey_alt)
+        g["earnings_yield"] = f["net_income"] / mcap
         g["book_to_market"] = f["equity"] / mcap
         prof = f["gross_profit"].fillna(f["op_income"])
         g["profitability"] = prof / f["assets"]

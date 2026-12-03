@@ -43,7 +43,10 @@ def candidates_for_dates(ds: Dataset, configs: list[StrategyConfig], dates: list
         f = base_features(df)
         elig = ds.eligible(sym, df, f)
         ctx = {"rs_rank": _col(ds.rs_rank, sym), "rev_rank": _col(ds.rev_rank, sym), "ml_rank": _col(ds.ml_rank, sym),
-               "market": ds.market}
+               "market": ds.market, "market_close": ds.spy["close"]}
+        if any(c.name in REGISTRY and REGISTRY[c.name].needs_earnings for c in configs):
+            from ..data.earnings import load_events
+            ctx["earnings"] = load_events(sym, ds.calendar)
         rets = df["close"].pct_change()
         for cfg in configs:
             if cfg.name not in REGISTRY:

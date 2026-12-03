@@ -45,6 +45,7 @@ class Strategy(abc.ABC):
     default_params: ClassVar[dict[str, Any]]
     needs_cross_section: ClassVar[bool] = False
     needs_ml: ClassVar[bool] = False
+    needs_earnings: ClassVar[bool] = False
 
     def __init__(self, **params: Any):
         p = dict(self.default_params)

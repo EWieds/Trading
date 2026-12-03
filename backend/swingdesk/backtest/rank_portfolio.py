@@ -53,7 +53,7 @@ def build_panel_context(ds, costs: CostModel) -> PanelContext:
         vol[sym] = f["vol20"]
     mk = lambda d: pd.DataFrame(d).reindex(cal)  # noqa: E731
     return PanelContext(cal, mk(close), mk(open_), mk(elig).fillna(False).astype(bool), mk(cost).ffill(),
-                        mk(vol), ds.spy, ds.market)
+                        mk(vol), ds.spy, ds.market, extra={"bars": ds.bars})
 
 
 def month_end_dates(cal: pd.DatetimeIndex, start=None, end=None) -> pd.DatetimeIndex:

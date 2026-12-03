@@ -204,17 +204,19 @@ def journal_note(trade_id: int, body: dict = Body(...)):
 def strategies():
     idx = _read_json(REPORTS / "index.json") or {"strategies": []}
     from ..strategies import REGISTRY
+    from ..strategies.rank import RANK_REGISTRY
     with session_scope("swingdesk") as s:
         st = {r.strategy: r for r in s.scalars(select(StrategyStatus))}
         rows = []
-        for name, cls in REGISTRY.items():
+        for name, cls in list(REGISTRY.items()) + list(RANK_REGISTRY.items()):
             r = st.get(name)
             card = next((x for x in idx["strategies"] if x["strategy"] == name), None)
             rows.append({"strategy": name, "title": cls.title, "family": cls.family, "description": cls.description,
                          "status": r.status if r else "PENDING", "params": r.params if r else cls.default_params,
                          "gates_passed": bool(r and r.gates_passed), "holdout_passed": bool(r and r.holdout_passed),
                          "summary": r.summary if r else {}, "verdict": (card or {}).get("verdict"),
-                         "has_report": (REPORTS / f"{name}.json").exists()})
+                         "has_report": (REPORTS / f"{name}.json").exists(),
+                         "kind": "portfolio" if name in RANK_REGISTRY else "swing"})
     return {"run_id": idx.get("run_id"), "generated": idx.get("generated"), "headline": idx.get("headline"),
             "n_trials_total": idx.get("n_trials_total"), "coverage": idx.get("coverage"), "strategies": rows}
 
@@ -259,6 +261,11 @@ def trials():
 def holdout_log():
     from ..validation.holdout import HoldoutGuard
     return HoldoutGuard(get_settings(), lambda: None).access_log()
+
+
+@app.get("/api/experiments/leverage")
+def leverage_experiment():
+    return _read_json(REPORTS / "leverage_experiment.json") or {"missing": True}
 
 
 @app.get("/api/confidence")

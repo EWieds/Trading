@@ -57,6 +57,13 @@ function StrategyList() {
               <span className="ml-auto text-xs text-slate-500">{s.family}</span>
             </div>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{s.description}</p>
+            {s.kind === 'portfolio' && s.summary?.validation_sharpe != null && (
+              <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
+                <div><div className="text-slate-500">Validation Sharpe</div><div className="num font-semibold">{fmt.num(s.summary.validation_sharpe)}</div></div>
+                <div><div className="text-slate-500">Alpha / yr (t)</div><div className="num font-semibold">{fmt.pct(s.summary.validation_alpha)} ({fmt.num(s.summary.validation_alpha_t)})</div></div>
+                <div><div className="text-slate-500">Holdout CAGR</div><div className="num font-semibold">{fmt.pct(s.summary.holdout_cagr)}</div></div>
+              </div>
+            )}
             {s.summary?.validation_trades != null && (
               <div className="mt-2 grid grid-cols-3 gap-2 text-xs">
                 <div><div className="text-slate-500">Validation</div><div className="num font-semibold">{fmt.r(s.summary.validation_expectancy_r, 3)} · {s.summary.validation_trades}</div></div>
@@ -77,6 +84,7 @@ function ReportCard({ name }) {
   const [msg, setMsg] = useState(null)
   if (loading) return <Loading />
   if (error) return <ErrorBox error={error} />
+  if (c.kind === 'portfolio') return <PortfolioCard c={c} />
   const v = c.validation, vt = v.trades, pf = v.portfolio, spy = c.benchmarks.spy.validation, rb = c.benchmarks.random
   async function decide(action) {
     try { const r = await api(`/strategies/${name}/decision`, { method: 'POST', body: { action } }); setMsg(`Status is now ${r.status}`) }
@@ -247,5 +255,51 @@ function HoldoutLog() {
           </tbody></table></div>
       )}
     </Section>
+  )
+}
+
+function PortfolioCard({ c }) {
+  const v = c.validation, b = c.benchmarks
+  const rows = [
+    ['CAGR', fmt.pct(v.cagr), fmt.pct(b.spy.cagr), fmt.pct(b.equal_weight.cagr)],
+    ['Sharpe', fmt.num(v.sharpe), fmt.num(b.spy.sharpe), fmt.num(b.equal_weight.sharpe)],
+    ['Max drawdown', fmt.pct(v.max_drawdown), fmt.pct(b.spy.max_drawdown), fmt.pct(b.equal_weight.max_drawdown)],
+    ['Alpha vs SPY / yr (t)', `${fmt.pct(v.alpha_annual)} (${fmt.num(v.alpha_t)})`, '—', `${fmt.pct(b.equal_weight.alpha_annual)} (${fmt.num(b.equal_weight.alpha_t)})`],
+    ['Beta', fmt.num(v.beta), '1.00', fmt.num(b.equal_weight.beta)],
+  ]
+  const years = Object.entries(c.robustness.years).map(([y, r]) => ({ name: y, excess: r.strategy - r.spy }))
+  return (
+    <div className="space-y-4">
+      <Link to="/lab" className="text-sm text-teal-700 hover:underline dark:text-teal-400">← All strategies</Link>
+      <Section title={<span className="flex flex-wrap items-center gap-2">{c.title} <Badge tone={statusTone(c.status)}>{c.status}</Badge> <Badge tone="blue">monthly portfolio</Badge></span>}>
+        <p className="text-sm">{c.description}</p>
+        <p className={`mt-2 rounded-lg p-3 text-sm ${c.status === 'ACCEPTED' ? 'bg-emerald-50 dark:bg-emerald-950' : 'bg-red-50 dark:bg-red-950'}`}>{c.verdict}</p>
+        <div className="mt-2 break-all text-xs text-slate-500">Chosen on the train window only: <code>{JSON.stringify(c.params).replace(/,/g, ', ')}</code></div>
+      </Section>
+      <Section title="Acceptance gates">
+        <div className="overflow-x-auto"><table className="tbl"><thead><tr><th>Gate</th><th>Result</th><th>Value</th><th>Needs</th></tr></thead>
+          <tbody>{c.gates.map((g) => (
+            <tr key={g.name}><td className="font-medium">{g.name.replace(/_/g, ' ')}<div className="text-xs text-slate-500">{g.explanation}</div></td>
+              <td><Badge tone={g.passed ? 'green' : 'red'}>{g.passed ? 'PASS' : 'FAIL'}</Badge></td>
+              <td className="num break-all text-xs">{typeof g.value === 'object' ? JSON.stringify(g.value) : String(g.value)}</td>
+              <td className="num break-all text-xs">{typeof g.threshold === 'object' ? JSON.stringify(g.threshold) : String(g.threshold)}</td></tr>))}
+          </tbody></table></div>
+      </Section>
+      <Section title={`Validation ${v.window[0]} → ${v.window[1]} (costs included)`}>
+        <div className="overflow-x-auto"><table className="tbl"><thead><tr><th></th><th>Strategy</th><th>SPY</th><th>Average stock (equal weight)</th></tr></thead>
+          <tbody>{rows.map((r) => <tr key={r[0]}><td>{r[0]}</td>{r.slice(1).map((x, i) => <td key={i} className="num">{x}</td>)}</tr>)}</tbody></table></div>
+        <p className="mt-2 text-sm">Random portfolios of the same size: mean Sharpe {fmt.num(b.random.mean_sharpe)}, 95th percentile {fmt.num(b.random.p95_sharpe)}, p = {fmt.num(b.random.p_value, 3)}. <Term k="deflated Sharpe">Deflated Sharpe</Term> {fmt.num(c.multiple_testing.dsr, 3)}.</p>
+        <div className="mt-3 h-56"><ResponsiveContainer><LineChart data={v.equity_curve}><CartesianGrid strokeOpacity={0.2} /><XAxis dataKey="date" tick={{ fontSize: 11 }} minTickGap={50} /><YAxis tick={{ fontSize: 11 }} domain={['auto', 'auto']} width={56} tickFormatter={(x) => `$${(x / 1000).toFixed(0)}k`} /><Tooltip formatter={(x) => fmt.money(x)} /><Line dataKey="equity" dot={false} stroke="#0f766e" strokeWidth={2} /></LineChart></ResponsiveContainer></div>
+      </Section>
+      <Section title="Return vs SPY by calendar year">
+        <div className="h-52"><ResponsiveContainer><BarChart data={years}><CartesianGrid strokeOpacity={0.2} /><XAxis dataKey="name" tick={{ fontSize: 11 }} /><YAxis tick={{ fontSize: 11 }} width={48} tickFormatter={(x) => fmt.pct(x, 0)} /><Tooltip formatter={(x) => fmt.pct(x)} /><ReferenceLine y={0} stroke="#888" /><RBar dataKey="excess">{years.map((d, i) => <Cell key={i} fill={d.excess >= 0 ? '#0f766e' : '#dc2626'} />)}</RBar></BarChart></ResponsiveContainer></div>
+      </Section>
+      <Section title={<Term k="holdout">Final holdout (evaluated once)</Term>}>
+        {c.holdout ? (
+          <p className="text-sm">{c.holdout.window[0]} → {c.holdout.window[1]}: CAGR <b>{fmt.pct(c.holdout.portfolio.cagr)}</b>, Sharpe {fmt.num(c.holdout.portfolio.sharpe)}, max DD {fmt.pct(c.holdout.portfolio.max_drawdown)}, alpha {fmt.pct(c.holdout.portfolio.alpha_annual)} (t {fmt.num(c.holdout.portfolio.alpha_t)}). SPY: CAGR {fmt.pct(c.holdout.spy.cagr)}, Sharpe {fmt.num(c.holdout.spy.sharpe)}. {c.holdout_status}</p>
+        ) : <Empty>Not evaluated.</Empty>}
+      </Section>
+      <Section title="Data notes"><ul className="list-disc space-y-1 pl-5 text-sm">{c.data_notes.map((n, i) => <li key={i}>{n}</li>)}</ul></Section>
+    </div>
   )
 }

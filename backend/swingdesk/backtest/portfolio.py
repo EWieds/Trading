@@ -68,4 +68,5 @@ def simulate_portfolio(trades: pd.DataFrame, closes: dict[str, pd.Series], calen
     tk = pd.DataFrame(taken)
     stats = perf_stats(equity, tk)
     stats["avg_exposure"] = float(np.mean(exposure / equity.to_numpy())) if len(equity) else 0.0
-    return {"equity": equity, "trades": tk, "stats": stats}
+    return {"equity": equity, "trades": tk, "stats": stats, "exposure": pd.Series(exposure, index=cal),
+            "daily_pnl": pd.Series(daily_pnl, index=cal)}
