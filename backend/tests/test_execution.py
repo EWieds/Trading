@@ -278,3 +278,12 @@ def test_alpaca_retries_on_server_error(monkeypatch):
 
     assert _alpaca(handler).account().equity == 100000
     assert n["c"] == 3
+
+
+def test_paper_candidate_never_unlocks_live(monkeypatch):
+    s = get_settings().model_copy(deep=True)
+    _all_live_conditions(monkeypatch, s)
+    with session_scope() as ses:
+        ses.get(StrategyStatus, "x").status = "PAPER_CANDIDATE"
+    ok, conds = live_allowed(s, s.live.confirmation_phrase)
+    assert not ok and not next(c for c in conds if c["name"] == "validated_strategy")["passed"]

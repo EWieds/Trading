@@ -175,3 +175,18 @@ scores are causal; costs are charged once per trade; alpha/beta regression recov
 
 Benchmarks: SPY, the equal-weight portfolio of every eligible stock (the "average stock"), and 100 random
 portfolios of the same size and rebalancing. Gates are in `docs/RESEARCH_LOG.md`.
+
+## Round 2–3 results (all costs included)
+
+| Strategy | Engine | Validation 2019–2023 | Holdout 2024–2026 | Status |
+|---|---|---|---|---|
+| Momentum 12-1 | monthly portfolio | CAGR 0.5%, Sharpe 0.11, alpha −4.6%/yr | CAGR 12.1%, Sharpe 0.66 | REJECTED |
+| Value + quality | monthly portfolio | CAGR 8.5%, Sharpe 0.56, alpha +0.8% (t 0.13) | CAGR 16.4%, Sharpe 1.11 | REJECTED |
+| Value + quality + momentum | monthly portfolio | CAGR 5.3%, Sharpe 0.44 | CAGR 15.9%, Sharpe 1.21 | REJECTED |
+| ML ranker v2 | monthly portfolio | CAGR 8.3%, Sharpe 0.50 | CAGR 8.0%, Sharpe 0.55 | REJECTED |
+| Earnings drift | swing (event) | +0.108R/trade, CI [+0.04, +0.18] | +0.112R/trade | REJECTED → **paper candidate** (round 3) |
+| *SPY buy & hold* | | *CAGR 15.6%, Sharpe 0.80* | *CAGR 17.7%, Sharpe 1.09* | |
+| *Equal-weight universe* | | *CAGR 12.1%, Sharpe 0.62* | *CAGR 13.8%, Sharpe 0.99* | |
+
+Report cards: `reports/<strategy>.md`. Full narrative, observations and the round-3 market-relative analysis:
+`docs/RESEARCH_LOG.md`. Leverage experiment: `reports/leverage_experiment.md`.

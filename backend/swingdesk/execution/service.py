@@ -109,7 +109,8 @@ class TradingService:
         for name, cls in REGISTRY.items():
             r = rows.get(name)
             out.append(StrategyConfig(name, dict(r.params) if r and r.params else dict(cls.default_params),
-                                      r.status if r else "PENDING"))
+                                      r.status if r else "PENDING",
+                                      (r.summary or {}).get("validation_expectancy_r") if r else None))
         return out
 
     # ------------------------------------------------------------------ mode / kill switch
@@ -231,13 +232,14 @@ class TradingService:
         cands = cands.sort_values("expected_value_r", ascending=False)
         approved_syms: set[str] = set()
         for _, row in cands.iterrows():
-            ed = self._earnings(row["symbol"]) if row["strategy_status"] == "ACCEPTED" else []
+            ed = self._earnings(row["symbol"]) if row["strategy_status"] in ("ACCEPTED", "PAPER_CANDIDATE") else []
             c = Candidate(symbol=row["symbol"], strategy=row["strategy"], strategy_status=row["strategy_status"],
                           signal_date=day.date(), entry_ref=row["entry_ref"], stop=row["stop"], target=row["target"],
                           max_hold=int(row["max_hold"]), probability=float(row["probability"]),
                           probability_source=str(row["probability_source"]), cost_r=float(row["cost_r"]),
                           sector=row["sector"], dollar_volume=row["dollar_volume"], avg_volume=row["avg_volume"],
-                          earnings_dates=ed, returns=row["returns"])
+                          earnings_dates=ed, returns=row["returns"],
+                          empirical_expectancy_r=row.get("empirical_expectancy_r"))
             state.pending_symbols = state.pending_symbols | approved_syms
             d = self.risk.evaluate(c, state)
             if d.approved:
@@ -291,6 +293,7 @@ class TradingService:
             sig.features = feats
             s.flush()
             out = {"id": sig.id, "symbol": sig.symbol, "strategy": sig.strategy, "decision": sig.decision,
+                   "strategy_status": sig.strategy_status,
                    "shares": sig.shares, "entry_ref": sig.entry_ref, "stop": sig.stop, "target": sig.target,
                    "probability": sig.probability, "ev": sig.expected_value_r, "reasons": sig.reasons, "why": why,
                    "client_order_id": coid}
@@ -306,6 +309,8 @@ class TradingService:
                          f"target {r['target']:.2f}, {r['shares']} sh, p={r['probability']:.2f}, EV {r['ev']:+.2f}R\n  "
                          + r["why"][0])
         mode = self.mode.value
+        if any(r.get("strategy_status") == "PAPER_CANDIDATE" for r in ok):
+            lines.append("Note: paper-candidate strategies are a forward test with simulated money, not validated strategies.")
         action = "No orders will be placed (ALERTS_ONLY)." if mode == "ALERTS_ONLY" else \
             f"Bracket orders will be submitted before the open ({mode})."
         self.alerts.send(f"{len(ok)} approved signal(s)", "\n".join(lines) + "\n\n" + action, "info")
@@ -350,7 +355,8 @@ class TradingService:
             state = self.portfolio_state()
             c = Candidate(sym, strat, sstat, date.fromisoformat(last), entry, stop, target, mh, p or 0.0, psrc or "",
                           cost or 0.0, self._sector(sym), (feats or {}).get("dollar_volume", 0.0),
-                          (feats or {}).get("avg_volume", 0.0), self._earnings(sym))
+                          (feats or {}).get("avg_volume", 0.0), self._earnings(sym),
+                          empirical_expectancy_r=(feats or {}).get("empirical_expectancy_r"))
             d = self.risk.evaluate(c, state)
             if not d.approved:
                 with session_scope(self.db) as s:
@@ -575,6 +581,12 @@ class TradingService:
         """Daily job: (mock fills) -> refresh data -> reconcile -> snapshot -> time exits -> limits -> scan."""
         self.refresh_data()
         ds = self.dataset()
+        if not self.demo:
+            try:
+                from ..data.earnings import refresh_recent
+                refresh_recent([x for x in ds.symbols if ds.universe.is_member(x, ds.calendar.max())])
+            except Exception as e:  # never block the daily loop on earnings data
+                log.warning(f"earnings refresh failed: {e}")
         if isinstance(self.broker, MockBroker):
             day = ds.calendar.max()
             bars = {sym: {k: float(df.loc[day, k]) for k in ("open", "high", "low", "close")}

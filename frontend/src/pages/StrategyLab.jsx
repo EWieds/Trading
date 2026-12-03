@@ -97,9 +97,10 @@ function ReportCard({ name }) {
     <div className="space-y-4">
       <Link to="/lab" className="text-sm text-teal-700 hover:underline dark:text-teal-400">← All strategies</Link>
       <Section title={<span className="flex flex-wrap items-center gap-2">{c.title} <Badge tone={statusTone(c.status)}>{c.status}</Badge></span>}
-        right={<div className="flex gap-2"><button className="btn-ghost" onClick={() => decide('reject')}>Reject</button><button className="btn-ghost" onClick={() => decide('accept')}>Accept</button></div>}>
+        right={<div className="flex flex-wrap gap-2"><button className="btn-ghost" onClick={() => decide('reject')}>Reject</button><button className="btn-ghost" title="Forward-test with simulated money in PAPER mode only" onClick={() => decide('paper_candidate')}>Paper-test only</button><button className="btn-ghost" onClick={() => decide('accept')}>Accept</button></div>}>
         <p className="text-sm">{c.description}</p>
         <p className={`mt-2 rounded-lg p-3 text-sm ${c.status === 'ACCEPTED' ? 'bg-emerald-50 dark:bg-emerald-950' : 'bg-red-50 dark:bg-red-950'}`}>{c.verdict}</p>
+        <p className="mt-2 text-xs text-slate-500"><b>Paper-test only</b> lets a rejected strategy place trades in PAPER mode (simulated money, half normal risk) to gather new out-of-sample evidence. It never trades or alerts in other modes and never unlocks live trading.</p>
         {msg && <p className="mt-2 text-sm">{msg}</p>}
         <div className="mt-2 break-all text-xs text-slate-500">Parameters chosen on the train window only: <code>{JSON.stringify(c.params).replace(/,/g, ', ')}</code> · run {c.run_id}</div>
       </Section>

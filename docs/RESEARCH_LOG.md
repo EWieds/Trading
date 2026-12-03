@@ -113,3 +113,37 @@ its status stays REJECTED under the round-2 gates, which are not changed after t
 **R3-2 (platform).** Add a `PAPER_CANDIDATE` status so a rejected-but-promising strategy can be forward-tested in PAPER
 mode only. It is never alerted as a trade in ALERTS_ONLY and never allowed in LIVE. Forward paper results are the only
 genuinely new out-of-sample evidence available.
+
+## Round 3 outcomes (run 2026-12-03)
+
+**R3-1.** Fixed earnings-drift config, train + validation 2005–2023, 7,805 trades, average hold 32 trading days:
+
+| | Mean % return minus SPY over the same days |
+|---|---|
+| Earnings drift | **+0.05%** per trade (95% CI −0.15% … +0.24%); positive in 11 of 19 years |
+| Random entries, same exits (100 runs) | −0.12% mean; 95th percentile +0.04% |
+| p-value | **0.040**, meets the pre-registered ≤ 0.05 rule |
+
+**Decision (per the rule):** `earnings_drift` becomes a **PAPER_CANDIDATE**. Its status under the round-2 gates stays
+"rejected", and the economic effect is tiny: about +0.05% per month-long trade, roughly half a percent a year before
+any slippage beyond the model. This is consistent with the literature: post-earnings drift has largely been
+arbitraged away in large US stocks. It is worth forward-testing only because it is the most stable signal found and
+paper trading costs nothing.
+
+**R3-2.** Implemented and tested. PAPER_CANDIDATE strategies:
+* trade only in PAPER mode, at half the normal risk, with no confidence or Kelly scaling;
+* are judged on their historical net expectancy instead of the binary-outcome EV formula;
+* never alert as trades in ALERTS_ONLY, never trade in LIVE, and never satisfy the live gate.
+
+The daily job now refreshes earnings data for companies that just reported. A real-data scan on 2026-12-01 found
+68 setups across all strategies. 67 were blocked; 1 was approved as a paper candidate (NTAP: EPS beat 8.9%,
++5.4% vs SPY on the reaction day).
+
+## Where this leaves the search
+
+Three rounds, 17 strategy families, 128 configurations, about 3 hours of compute. Nothing beats holding SPY
+risk-adjusted in large-cap US stocks after realistic costs. Further iteration on the same 2005–2023 history would mostly
+fit noise: every additional variant raises the bar for luck, and the holdout years have now been seen. The
+evidence that can still change the conclusion is **new data**:
+1. forward paper trading of the candidate(s), which accumulates automatically once PAPER mode runs daily;
+2. a different universe or data source (small caps, international, options), each needing its own pre-registered round.

@@ -52,7 +52,7 @@ export function Badge({ tone = 'slate', children }) {
 }
 
 export function statusTone(s) {
-  return { ACCEPTED: 'green', REJECTED: 'red', USER_REJECTED: 'red', PENDING: 'slate', APPROVED: 'green', BLOCKED: 'slate' }[s] || 'slate'
+  return { ACCEPTED: 'green', REJECTED: 'red', USER_REJECTED: 'red', PENDING: 'slate', APPROVED: 'green', BLOCKED: 'slate', PAPER_CANDIDATE: 'amber' }[s] || 'slate'
 }
 
 export function Stat({ label, value, sub, tone }) {

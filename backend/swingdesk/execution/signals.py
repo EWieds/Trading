@@ -23,7 +23,8 @@ from ..strategies import REGISTRY, get_strategy
 class StrategyConfig:
     name: str
     params: dict
-    status: str  # ACCEPTED | REJECTED | PENDING | USER_REJECTED
+    status: str  # ACCEPTED | REJECTED | PENDING | USER_REJECTED | PAPER_CANDIDATE
+    empirical_expectancy_r: float | None = None
 
 
 def candidates_for_dates(ds: Dataset, configs: list[StrategyConfig], dates: list[pd.Timestamp],
@@ -59,6 +60,7 @@ def candidates_for_dates(ds: Dataset, configs: list[StrategyConfig], dates: list
                 fr = f.loc[d]
                 rows.append({
                     "date": d, "symbol": sym, "strategy": cfg.name, "strategy_status": cfg.status,
+                    "empirical_expectancy_r": cfg.empirical_expectancy_r,
                     "entry_ref": float(r["entry_ref"]), "stop": float(r["stop"]), "target": float(r["target"]),
                     "max_hold": int(r["max_hold"]), "r_planned": float(r["r_multiple"]), "stop_atr": float(r["stop_atr"]),
                     "why": str(r["why"]), "sector": ds.universe.sector(sym),
@@ -82,6 +84,8 @@ def candidates_for_dates(ds: Dataset, configs: list[StrategyConfig], dates: list
     out["probability"] = p
     out["probability_source"] = src
     out["expected_value_r"] = out["probability"] * out["r_planned"] - (1 - out["probability"]) - out["cost_r"]
+    cand = out["strategy_status"] == "PAPER_CANDIDATE"
+    out.loc[cand, "expected_value_r"] = out.loc[cand, "empirical_expectancy_r"].astype(float)
     return out
 
 

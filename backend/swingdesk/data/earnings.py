@@ -75,3 +75,20 @@ def load_events(sym: str, calendar: pd.DatetimeIndex) -> pd.DataFrame:
 
 def available_symbols() -> list[str]:
     return sorted(p.stem for p in cache_dir().glob("*.parquet"))
+
+
+def refresh_recent(symbols: list[str], lookback_days: int = 4) -> list[str]:
+    """Re-download only symbols with a scheduled/recorded report in the last few days (cheap daily update)."""
+    now = pd.Timestamp.now().normalize()
+    todo = []
+    for sym in symbols:
+        p = cache_dir() / f"{sym}.parquet"
+        if not p.exists():
+            todo.append(sym)
+            continue
+        ts = pd.to_datetime(pd.read_parquet(p)["ts"])
+        if ((ts >= now - pd.Timedelta(days=lookback_days)) & (ts <= now + pd.Timedelta(days=1))).any():
+            todo.append(sym)
+    if todo:
+        fetch_earnings(todo, refresh=True, pause=0.2)
+    return todo

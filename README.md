@@ -5,9 +5,11 @@ weeks) with strict anti-overfitting rules, scores live signals with a calibrated
 whose expected value clears your threshold. Positions are sized to your account and confidence, and every order passes
 through hard risk limits. It runs in three modes: **Alerts only**, **Paper** and **Live (restricted)**.
 
-> **Current verdict on real data (2005–2026, point-in-time S&P 500, costs included): none of the 12 built-in strategies
-> passed validation.** SwingDesk therefore approves no trades. Details: [`docs/VALIDATION.md`](docs/VALIDATION.md)
-> and [`reports/`](reports/).
+> **Current verdict on real data (2005–2026, point-in-time S&P 500, costs included): none of the 17 strategy families
+> (128 configurations, including SEC-fundamentals value/quality, momentum, earnings drift and two ML rankers) passed
+> validation.** SwingDesk approves no real trades. One strategy (earnings drift) is a forward-test **paper candidate**:
+> it trades only in PAPER mode, at half risk. Details: [`docs/VALIDATION.md`](docs/VALIDATION.md),
+> [`docs/RESEARCH_LOG.md`](docs/RESEARCH_LOG.md) and [`reports/`](reports/).
 
 ## Quick start
 

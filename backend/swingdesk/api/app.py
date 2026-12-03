@@ -242,10 +242,14 @@ def strategy_decision(name: str, body: dict = Body(...)):
             if not (r.gates_passed and r.holdout_passed):
                 raise HTTPException(400, "cannot accept: the strategy did not pass every validation and holdout gate")
             r.status = "ACCEPTED"
+        elif action == "paper_candidate":
+            if r.status == "ACCEPTED":
+                raise HTTPException(400, "strategy is already accepted")
+            r.status = "PAPER_CANDIDATE"
         elif action == "reset":
             r.status = "ACCEPTED" if (r.gates_passed and r.holdout_passed) else "REJECTED"
         else:
-            raise HTTPException(400, "action must be accept, reject or reset")
+            raise HTTPException(400, "action must be accept, reject, paper_candidate or reset")
         audit(s, "user", "strategy_decision", strategy=name, decision=action)
         return {"ok": True, "status": r.status}
 

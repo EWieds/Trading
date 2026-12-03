@@ -183,3 +183,21 @@ def test_engine_reclamps_even_if_config_tampered():
     eng = RiskEngine(r, ConfidenceCfg(), LiveCfg())
     d = eng.evaluate(cand(probability=0.9, target=120.0), state())
     assert d.risk_fraction <= HARD_LIMITS["risk_per_trade"] + 1e-12
+
+
+# ---------------------------------------------------------------- paper candidates (round 3)
+def test_paper_candidate_only_in_paper_mode_at_half_risk(eng):
+    c = cand(strategy_status="PAPER_CANDIDATE", probability=0.05, target=120.0, empirical_expectancy_r=0.11)
+    d = eng.evaluate(c, state(mode=Mode.PAPER))
+    assert d.approved
+    assert d.risk_fraction == pytest.approx(0.0025, rel=0.02)          # half of 0.5% base, no confidence/Kelly scaling
+    assert not eng.evaluate(c, state(mode=Mode.ALERTS_ONLY)).approved   # never alerted as a trade
+    live = RiskEngine(RiskCfg(), ConfidenceCfg(), LiveCfg(symbol_whitelist=["AAA"]))
+    assert not live.evaluate(c, state(mode=Mode.LIVE_RESTRICTED)).approved
+
+
+def test_paper_candidate_needs_empirical_edge(eng):
+    weak = cand(strategy_status="PAPER_CANDIDATE", target=120.0, empirical_expectancy_r=0.05)
+    assert not eng.evaluate(weak, state(mode=Mode.PAPER)).approved
+    missing = cand(strategy_status="PAPER_CANDIDATE", target=120.0, empirical_expectancy_r=None)
+    assert not eng.evaluate(missing, state(mode=Mode.PAPER)).approved

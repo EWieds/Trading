@@ -81,6 +81,11 @@ class Candidate:
     avg_volume: float = 0.0
     earnings_dates: list[date] = field(default_factory=list)
     returns: pd.Series | None = None
+    empirical_expectancy_r: float | None = None  # PAPER_CANDIDATE: validated-period net expectancy
+
+    @property
+    def is_paper_candidate(self) -> bool:
+        return self.strategy_status == "PAPER_CANDIDATE"
 
     @property
     def r_multiple(self) -> float:
@@ -161,12 +166,17 @@ def size_position(c: Candidate, state: PortfolioState, risk: RiskCfg, lim: dict)
     rps = c.risk_per_share
     if rps <= 0 or state.equity <= 0:
         return 0, 0.0, [Check("sizing", False, "invalid stop or non-positive equity")]
-    k = kelly_fraction(c.probability, c.r_multiple) * lim["kelly_fraction"]
-    base = lim["risk_per_trade"] * confidence_scale(c.probability, risk)
-    rf = min(base, k, lim["risk_per_trade"] * risk.confidence_scale_max, HARD_LIMITS["risk_per_trade"])
-    if rf <= 0:
-        return 0, 0.0, [Check("kelly", False, f"Kelly fraction is zero at p={c.probability:.2f}, R={c.r_multiple:.2f}")]
-    checks.append(Check("risk_fraction", True, f"risking {rf:.3%} of equity (base {base:.3%}, quarter-Kelly cap {k:.3%})"))
+    if c.is_paper_candidate:
+        # binary-outcome Kelly is meaningless for time-exit strategies: fixed HALF of base risk, no scaling
+        rf = min(0.5 * lim["risk_per_trade"], HARD_LIMITS["risk_per_trade"])
+        checks.append(Check("risk_fraction", True, f"paper candidate: fixed {rf:.3%} of equity (half of base risk)"))
+    else:
+        k = kelly_fraction(c.probability, c.r_multiple) * lim["kelly_fraction"]
+        base = lim["risk_per_trade"] * confidence_scale(c.probability, risk)
+        rf = min(base, k, lim["risk_per_trade"] * risk.confidence_scale_max, HARD_LIMITS["risk_per_trade"])
+        if rf <= 0:
+            return 0, 0.0, [Check("kelly", False, f"Kelly fraction is zero at p={c.probability:.2f}, R={c.r_multiple:.2f}")]
+        checks.append(Check("risk_fraction", True, f"risking {rf:.3%} of equity (base {base:.3%}, quarter-Kelly cap {k:.3%})"))
     shares = math.floor(state.equity * rf / rps)
     caps = {
         "max_position_pct": math.floor(state.equity * lim["max_position_pct"] / c.entry_ref),
@@ -197,20 +207,30 @@ class RiskEngine:
             return bool(ok)
 
         ev = expected_value_r(c.probability, c.r_multiple, c.cost_r)
+        if c.is_paper_candidate:
+            ev = c.empirical_expectancy_r if c.empirical_expectancy_r is not None else -1.0
         chk("kill_switch", not state.kill_switch, "kill switch is ON: no new trades" if state.kill_switch else "off")
         chk("trading_halt", state.halted_reason is None, state.halted_reason or "none")
         breach = loss_limit_breach(state, lim)
         chk("loss_limits", breach is None, breach or "within daily/weekly loss limits")
-        chk("strategy_validated", c.strategy_status == "ACCEPTED",
-            f"strategy status is {c.strategy_status}" + ("" if c.strategy_status == "ACCEPTED" else
-                                                         " (only strategies that passed every validation gate may trade)"))
-        chk("expected_value", ev > self.conf.min_edge_r,
-            f"EV {ev:+.3f}R = {c.probability:.2f}x{c.r_multiple:.2f} - {1 - c.probability:.2f} - costs {c.cost_r:.3f} "
-            f"(need > {self.conf.min_edge_r:+.2f}R)")
+        if c.is_paper_candidate:
+            chk("strategy_validated", state.mode == Mode.PAPER,
+                "paper-trading candidate: allowed in PAPER mode only (forward test, simulated money)"
+                if state.mode == Mode.PAPER else
+                f"paper-trading candidate: never traded or alerted as a trade in {state.mode.value}")
+            chk("expected_value", ev > self.conf.min_edge_r,
+                f"historical net expectancy {ev:+.3f}R (paper candidate; need > {self.conf.min_edge_r:+.2f}R)")
+        else:
+            chk("strategy_validated", c.strategy_status == "ACCEPTED",
+                f"strategy status is {c.strategy_status}" + ("" if c.strategy_status == "ACCEPTED" else
+                                                             " (only strategies that passed every validation gate may trade)"))
+            chk("expected_value", ev > self.conf.min_edge_r,
+                f"EV {ev:+.3f}R = {c.probability:.2f}x{c.r_multiple:.2f} - {1 - c.probability:.2f} - costs {c.cost_r:.3f} "
+                f"(need > {self.conf.min_edge_r:+.2f}R)")
+            chk("confidence", c.probability >= self.conf.min_confidence,
+                f"probability {c.probability:.2f} from {c.probability_source} (need >= {self.conf.min_confidence})")
         chk("reward_risk", c.r_multiple >= self.conf.min_r_multiple,
             f"R-multiple {c.r_multiple:.2f} (need >= {self.conf.min_r_multiple})")
-        chk("confidence", c.probability >= self.conf.min_confidence,
-            f"probability {c.probability:.2f} from {c.probability_source} (need >= {self.conf.min_confidence})")
         chk("liquidity", c.entry_ref >= self.risk.min_price and c.dollar_volume >= self.risk.min_dollar_volume,
             f"price {c.entry_ref:.2f}, 20d avg $ volume {c.dollar_volume / 1e6:,.1f}M "
             f"(need >= {self.risk.min_price} and >= {self.risk.min_dollar_volume / 1e6:.0f}M)")

@@ -1,5 +1,12 @@
 # SwingDesk: final report
 
+> **Update (2026-12-03, rounds 2–3):** 5 more pre-registered strategies were tested: monthly momentum, value + quality
+> from SEC filings, value + quality + momentum, ML ranker v2, and post-earnings drift. All were rejected; 128
+> configurations have now been tried. Post-earnings drift was the most stable signal (+0.11R/trade in validation and
+> holdout) but is only +0.05% per trade better than the market once measured market-relative. It is now a **paper-trading
+> candidate**: PAPER mode only, half risk, never live. The leverage experiment shows random entries with 2:1 or 3:1
+> reward/risk never beat SPY at any leverage, and drawdowns explode as leverage rises. Details: `docs/RESEARCH_LOG.md`.
+
 ## Bottom line
 
 **No strategy passed.** All 12 strategies were run through the full anti-overfitting pipeline on 22 years of real,
