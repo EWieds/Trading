@@ -14,12 +14,13 @@ function LabHome() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
-        {[['strategies', 'Strategies'], ['trials', 'Trial registry'], ['holdout', 'Holdout access log']].map(([k, l]) => (
+        {[['strategies', 'Strategies'], ['experiments', 'Experiments'], ['trials', 'Trial registry'], ['holdout', 'Holdout access log']].map(([k, l]) => (
           <button key={k} className={tab === k ? 'btn-primary' : 'btn-ghost'} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
       {tab === 'strategies' && <StrategyList />}
       {tab === 'trials' && <Trials />}
+      {tab === 'experiments' && <LeverageExperiment />}
       {tab === 'holdout' && <HoldoutLog />}
     </div>
   )
@@ -301,5 +302,27 @@ function PortfolioCard({ c }) {
       </Section>
       <Section title="Data notes"><ul className="list-disc space-y-1 pl-5 text-sm">{c.data_notes.map((n, i) => <li key={i}>{n}</li>)}</ul></Section>
     </div>
+  )
+}
+
+function LeverageExperiment() {
+  const { data: d, error, loading } = useApi('/experiments/leverage')
+  if (loading) return <Loading />
+  if (error) return <ErrorBox error={error} />
+  if (d.missing) return <Empty>No experiments run yet.</Empty>
+  return (
+    <Section title="Can leverage make random entries with good reward/risk profitable?">
+      <p className="mb-2 text-sm">Random entry days, a 2-ATR stop, a 2R or 3R target, {d.window[0]} → {d.window[1]}, costs included, {fmt.pct(d.margin_rate, 0)}/yr interest on borrowed money, 20 random runs per row.
+        Benchmark: SPY buy & hold returned <b>{fmt.pct(d.spy.cagr)}</b>/yr (Sharpe {fmt.num(d.spy.sharpe)}, max drawdown {fmt.pct(d.spy.max_drawdown)}).</p>
+      <div className="overflow-x-auto"><table className="tbl">
+        <thead><tr><th>Target</th><th>Sizing</th><th className="text-right">Hit target</th><th className="text-right">Median CAGR</th><th className="text-right">10th–90th pct</th><th className="text-right">Median max DD</th><th className="text-right">Lost ≥ 50%</th></tr></thead>
+        <tbody>{d.results.map((r, i) => (
+          <tr key={i}><td>{r.target_r}R</td><td>{r.level}</td><td className="num text-right">{fmt.pct(r.target_hit_rate, 0)}</td>
+            <td className={`num text-right ${r.cagr_median >= d.spy.cagr ? 'text-emerald-600' : ''}`}>{fmt.pct(r.cagr_median)}</td>
+            <td className="num text-right">{fmt.pct(r.cagr_p10)} – {fmt.pct(r.cagr_p90)}</td>
+            <td className="num text-right">{fmt.pct(r.max_dd_median)}</td><td className="num text-right">{r.lost_half_or_more}/{r.runs}</td></tr>))}
+        </tbody></table></div>
+      <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">A higher target is hit less often, so reward/risk alone creates no edge. Leverage multiplies the small market drift and the losses alike: drawdowns explode long before returns beat simply holding SPY.</p>
+    </Section>
   )
 }

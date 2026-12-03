@@ -150,3 +150,28 @@ This runs `swingdesk data`, `swingdesk research` and `swingdesk confidence` (~30
 Re-running the same configurations reuses the stored holdout results: the guard refuses a second evaluation and logs the
 attempt. Changing parameters, costs or splits creates new configurations. They get counted in the trial registry and
 flagged on the report cards as additional holdout evaluations for that strategy family.
+
+---
+
+# Round 2 (pre-registered in `docs/RESEARCH_LOG.md` before any results)
+
+## New data
+
+| Source | What | Point-in-time handling |
+|---|---|---|
+| SEC EDGAR XBRL frames (`data.sec.gov`) | annual net income, operating income, gross profit, revenue; quarterly equity, assets, shares outstanding, 2009+ | annual figures usable 90 days after fiscal year end; balance sheet 60 days after the quarter; share counts 10 days after their as-of date |
+| Yahoo split history + non-dividend-adjusted closes | correct market caps | market cap = split-adjusted close × reported shares converted for any later splits. A first version mixed adjusted prices with reported share counts and overstated "cheapness" for companies that later split, a lookahead bias. A sanity check caught it before any results were produced; it was fixed and tested against known values (Apple, JPMorgan, Microsoft, Nvidia, GE in mid-2019). |
+| Yahoo earnings dates with EPS surprise | 2002+ | information usable from the reaction session: the same day if released before 09:30 ET, otherwise the next session (tested) |
+
+Fundamentals cover 453 of the 512 S&P 500 members that have an SEC CIK in the constituent tables (roughly 70–85% of
+eligible stocks each year). Removed members without a CIK have no fundamentals; frames return the last-filed value,
+so later restatements leak in slightly. Both are disclosed on the report cards.
+
+## New engine: monthly ranked portfolios
+
+At each month-end close, rank eligible stocks and hold the top N from the next open; turnover pays the same
+spread + slippage model; cash earns 0%. Tested: a new holding cannot earn the overnight gap before it was bought;
+scores are causal; costs are charged once per trade; alpha/beta regression recovers known values.
+
+Benchmarks: SPY, the equal-weight portfolio of every eligible stock (the "average stock"), and 100 random
+portfolios of the same size and rebalancing. Gates are in `docs/RESEARCH_LOG.md`.

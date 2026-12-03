@@ -129,3 +129,35 @@ def test_ml_ranker_walk_forward_has_no_lookahead(synth):
     b = part.dropna(how="all")
     pd.testing.assert_frame_equal(a, b.reindex(index=a.index, columns=a.columns), check_freq=False,
                                   check_names=False, rtol=1e-6)
+
+
+def test_earnings_drift_signals_only_on_reaction_days_and_causal(bars):
+    from swingdesk.data.earnings import load_events  # noqa: F401  (module import check)
+    strat = REGISTRY["earnings_drift"](min_surprise=0.05, min_reaction=-1.0)
+    rd = bars.index[[300, 600, 900, 1200]]
+    ev = pd.DataFrame({"reaction_date": rd, "surprise": [0.10, 0.02, 0.20, 0.08]})
+    spy = bars["close"] * 0 + 100.0
+    ctx = lambda n=None: {"earnings": ev[ev["reaction_date"] < (bars.index[n] if n else bars.index[-1] + pd.Timedelta(days=1))],  # noqa: E731
+                          "market_close": spy.iloc[:n] if n else spy}
+    full = strat.signals(bars, base_features(bars), ctx())
+    assert set(full.index) <= {rd[0], rd[2], rd[3]}          # 2% surprise is below the 5% threshold
+    part = strat.signals(bars.iloc[:1000], base_features(bars.iloc[:1000]), ctx(1000))
+    pd.testing.assert_frame_equal(full[full.index < bars.index[1000]], part, check_freq=False)
+
+
+def test_earnings_reaction_day_mapping():
+    from swingdesk.data import earnings as E
+    cal = pd.bdate_range("2024-01-01", periods=30)
+    df = pd.DataFrame({"ts": pd.to_datetime(["2024-01-03 16:00", "2024-01-10 07:00", "2024-01-12 16:05"]),
+                       "eps_est": 1.0, "eps_rep": 1.1, "surprise_pct": [10.0, 5.0, -3.0]})
+    import tempfile, pathlib
+    d = pathlib.Path(tempfile.mkdtemp())
+    df.to_parquet(d / "XYZ.parquet")
+    orig = E.cache_dir
+    E.cache_dir = lambda: d
+    try:
+        ev = E.load_events("XYZ", cal)
+    finally:
+        E.cache_dir = orig
+    # after-close report -> next session; pre-market report -> same session; Friday after close -> Monday
+    assert list(ev["reaction_date"].dt.strftime("%Y-%m-%d")) == ["2024-01-04", "2024-01-10", "2024-01-15"]
